@@ -1,0 +1,87 @@
+{# Macros reutilizables de campos de formulario (Req. 11.6, 11.7).
+   Uso:
+     {% from "partials/campo_formulario.html" import campo_texto, casilla %}
+     {{ campo_texto("nif", "NIF", valor, error, ayuda="Ejemplo: 00000001R") }}
+
+   Convenciones de ids (el resumen de errores enlaza a "campo-<nombre>"):
+     campo-<nombre>  el control      ayuda-<nombre>  el texto de ayuda
+     error-<nombre>  el mensaje de error
+   El error es texto ("Error: ...") con role="alert", asociado al control con
+   aria-describedby y marcado con aria-invalid, así no depende solo del color. #}
+
+{% macro campo_texto(nombre, etiqueta, valor="", error=none, ayuda=none, maxlength=none, requerido=true, tipo="text", autocomplete=none, inputmode=none) %}
+{% set id_campo = "campo-" ~ nombre %}
+{% set id_ayuda = "ayuda-" ~ nombre %}
+{% set id_error = "error-" ~ nombre %}
+{% set descripcion = ((id_ayuda ~ " ") if ayuda else "") ~ (id_error if error else "") %}
+<div class="campo{% if error %} campo--error{% endif %}">
+  <label for="{{ id_campo }}">{{ etiqueta }}{% if requerido %} <span class="campo__obligatorio">(obligatorio)</span>{% endif %}</label>
+  {% if ayuda %}<p class="campo__ayuda" id="{{ id_ayuda }}">{{ ayuda }}</p>{% endif %}
+  {% if error %}<p class="campo__error" id="{{ id_error }}" role="alert"><span class="campo__error-prefijo">Error:</span> {{ error }}</p>{% endif %}
+  <input type="{{ tipo }}" id="{{ id_campo }}" name="{{ nombre }}" value="{{ valor }}"
+         {% if maxlength %}maxlength="{{ maxlength }}" {% endif %}
+         {% if autocomplete %}autocomplete="{{ autocomplete }}" {% endif %}
+         {% if inputmode %}inputmode="{{ inputmode }}" {% endif %}
+         {% if requerido %}aria-required="true" {% endif %}
+         {% if error %}aria-invalid="true" {% endif %}
+         {% if descripcion|trim %}aria-describedby="{{ descripcion|trim }}"{% endif %}>
+</div>
+{% endmacro %}
+
+{# Casilla de opción propia del formulario (por ejemplo "acogida a la Ley 49/2002").
+   NO sirve para el consentimiento: para eso está partials/campo_consentimiento.html. #}
+{% macro casilla(nombre, etiqueta, marcada=false, ayuda=none) %}
+{% set id_campo = "campo-" ~ nombre %}
+{% set id_ayuda = "ayuda-" ~ nombre %}
+<div class="campo campo--casilla">
+  <input type="checkbox" id="{{ id_campo }}" name="{{ nombre }}" value="si"
+         {% if marcada %}checked {% endif %}
+         {% if ayuda %}aria-describedby="{{ id_ayuda }}"{% endif %}>
+  <div>
+    <label for="{{ id_campo }}">{{ etiqueta }}</label>
+    {% if ayuda %}<p class="campo__ayuda" id="{{ id_ayuda }}">{{ ayuda }}</p>{% endif %}
+  </div>
+</div>
+{% endmacro %}
+{# Selector desplegable con label asociado. ``opciones`` es una lista de pares
+   (valor, texto) ya preparada por la ruta. Si ``opcion_vacia`` tiene texto, se
+   añade como primera opción con valor vacío. Mismas convenciones de ids y de
+   errores que ``campo_texto``. #}
+{% macro campo_select(nombre, etiqueta, opciones, seleccionado="", error=none, ayuda=none, requerido=true, opcion_vacia=none) %}
+{% set id_campo = "campo-" ~ nombre %}
+{% set id_ayuda = "ayuda-" ~ nombre %}
+{% set id_error = "error-" ~ nombre %}
+{% set descripcion = ((id_ayuda ~ " ") if ayuda else "") ~ (id_error if error else "") %}
+<div class="campo{% if error %} campo--error{% endif %}">
+  <label for="{{ id_campo }}">{{ etiqueta }}{% if requerido %} <span class="campo__obligatorio">(obligatorio)</span>{% endif %}</label>
+  {% if ayuda %}<p class="campo__ayuda" id="{{ id_ayuda }}">{{ ayuda }}</p>{% endif %}
+  {% if error %}<p class="campo__error" id="{{ id_error }}" role="alert"><span class="campo__error-prefijo">Error:</span> {{ error }}</p>{% endif %}
+  <select id="{{ id_campo }}" name="{{ nombre }}"
+          {% if requerido %}aria-required="true" {% endif %}
+          {% if error %}aria-invalid="true" {% endif %}
+          {% if descripcion|trim %}aria-describedby="{{ descripcion|trim }}"{% endif %}>
+    {% if opcion_vacia %}<option value="">{{ opcion_vacia }}</option>{% endif %}
+    {% for valor, texto in opciones %}
+    <option value="{{ valor }}"{% if valor|string == seleccionado|string %} selected{% endif %}>{{ texto }}</option>
+    {% endfor %}
+  </select>
+</div>
+{% endmacro %}
+{# Área de texto de varias líneas con label asociado. Mismas convenciones de
+   ids y de errores que ``campo_texto``. #}
+{% macro campo_area(nombre, etiqueta, valor="", error=none, ayuda=none, maxlength=none, requerido=true, filas=4) %}
+{% set id_campo = "campo-" ~ nombre %}
+{% set id_ayuda = "ayuda-" ~ nombre %}
+{% set id_error = "error-" ~ nombre %}
+{% set descripcion = ((id_ayuda ~ " ") if ayuda else "") ~ (id_error if error else "") %}
+<div class="campo{% if error %} campo--error{% endif %}">
+  <label for="{{ id_campo }}">{{ etiqueta }}{% if requerido %} <span class="campo__obligatorio">(obligatorio)</span>{% endif %}</label>
+  {% if ayuda %}<p class="campo__ayuda" id="{{ id_ayuda }}">{{ ayuda }}</p>{% endif %}
+  {% if error %}<p class="campo__error" id="{{ id_error }}" role="alert"><span class="campo__error-prefijo">Error:</span> {{ error }}</p>{% endif %}
+  <textarea id="{{ id_campo }}" name="{{ nombre }}" rows="{{ filas }}"
+            {% if maxlength %}maxlength="{{ maxlength }}" {% endif %}
+            {% if requerido %}aria-required="true" {% endif %}
+            {% if error %}aria-invalid="true" {% endif %}
+            {% if descripcion|trim %}aria-describedby="{{ descripcion|trim }}"{% endif %}>{{ valor }}</textarea>
+</div>
+{% endmacro %}

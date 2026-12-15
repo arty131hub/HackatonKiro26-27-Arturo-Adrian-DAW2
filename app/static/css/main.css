@@ -1,0 +1,1143 @@
+/*
+ * main.css - Estilos propios de la aplicación de donaciones (caso ficticio Unicef).
+ *
+ * Sin frameworks. Mobile-first: los estilos base son los de móvil (desde 320 px)
+ * y se amplían con min-width. Cumple WCAG 2.1 AA (steering accessibility.md) y
+ * responsive.md.
+ *
+ * Breakpoints (referencia: BREAKPOINT_TABLETA y BREAKPOINT_ESCRITORIO de
+ * app/config.py). Las media queries no admiten variables CSS, por eso los
+ * valores se repiten literalmente; si cambian en config.py hay que cambiarlos aquí:
+ *   - Móvil:      base, desde 320 px
+ *   - Tableta:    @media (min-width: 768px)   -> BREAKPOINT_TABLETA = 768
+ *   - Escritorio: @media (min-width: 1024px)  -> BREAKPOINT_ESCRITORIO = 1024
+ */
+
+/* ------------------------------------------------------------------------
+ * 1. Variables
+ * Ratios de contraste WCAG calculados con la fórmula de luminancia relativa
+ * (texto >= 4,5:1; componentes de interfaz >= 3:1).
+ * ---------------------------------------------------------------------- */
+:root {
+  /* Colores (el ratio indicado es el del par con su fondo habitual) */
+  --color-texto: #1a1a1a;            /* sobre #ffffff: 17,40:1 ; sobre #f2f6f9: 16,02:1 */
+  --color-texto-suave: #4a4a4a;      /* sobre #ffffff: 8,86:1  ; sobre #f2f6f9: 8,16:1 */
+  --color-fondo: #ffffff;
+  --color-fondo-suave: #f2f6f9;
+  --color-primario: #005a8c;         /* sobre #ffffff: 7,39:1 (enlaces y botones) */
+  --color-sobre-primario: #ffffff;   /* sobre #005a8c: 7,39:1 (texto de botón) */
+  --color-primario-oscuro: #003f63;  /* sobre #ffffff: 11,10:1 (también es el color de foco) */
+  --color-sobre-oscuro: #ffffff;     /* sobre #003f63: 11,10:1 (cabecera y pie) */
+  --color-enlace-pie: #e6edf2;       /* sobre #003f63: 9,39:1 */
+  --color-borde-control: #767676;    /* sobre #ffffff: 4,54:1 (>= 3:1 en componentes) */
+  --color-error: #a8280f;            /* sobre #ffffff: 7,06:1 */
+  --color-aviso-fondo: #ffe9a3;      /* texto #1a1a1a sobre este fondo: 14,45:1 */
+  --color-aviso-borde: #1a1a1a;      /* sobre #ffffff: 17,40:1 */
+
+  /* Foco: el contorno nunca se elimina (Req. 11.4). En zonas oscuras se usa
+     el color claro: #ffffff sobre #003f63 = 11,10:1 (>= 3:1). */
+  --grosor-foco: 3px;
+  --separacion-foco: 2px;
+  --color-foco: var(--color-primario-oscuro); /* sobre #ffffff: 11,10:1 ; sobre #f2f6f9: 10,22:1 */
+  --color-foco-sobre-oscuro: #ffffff;
+
+  /* Tipografía legible: tamaño base 18 px y interlineado amplio */
+  --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --tamano-base: 1.125rem;
+  --interlineado: 1.6;
+
+  /* Espaciado y tamaños */
+  --espacio-1: 0.5rem;
+  --espacio-2: 1rem;
+  --espacio-3: 1.5rem;
+  --espacio-4: 2.5rem;
+  --objetivo-tactil: 2.75rem;        /* 44 px con el tamaño raíz de 16 px */
+  --ancho-maximo: 60rem;
+  --radio: 0.5rem;
+}
+
+/* ------------------------------------------------------------------------
+ * 2. Base
+ * ---------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Respeta el tamaño de letra del usuario y permite zoom al 200% (Req. 11.12) */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--fuente-base);
+  font-size: var(--tamano-base);
+  line-height: var(--interlineado);
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  /* Evita scroll horizontal por palabras largas en 320 px (Req. 12.1) */
+  overflow-wrap: anywhere;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  color: var(--color-primario-oscuro);
+}
+
+h1 { font-size: 1.75rem; margin: 0 0 var(--espacio-2); }
+h2 { font-size: 1.4rem; margin: var(--espacio-3) 0 var(--espacio-1); }
+h3 { font-size: 1.2rem; margin: var(--espacio-2) 0 var(--espacio-1); }
+
+p,
+ul,
+ol {
+  margin: 0 0 var(--espacio-2);
+}
+
+a {
+  color: var(--color-primario);
+  /* El subrayado evita depender solo del color para distinguir enlaces */
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--color-primario-oscuro);
+}
+
+/* Foco visible en todos los elementos interactivos (Req. 11.4) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--grosor-foco) solid var(--color-foco);
+  outline-offset: var(--separacion-foco);
+}
+
+/* Navegadores sin :focus-visible siguen mostrando su foco por defecto;
+   aquí solo se refuerza, nunca se elimina. */
+a:focus,
+button:focus {
+  outline-color: var(--color-foco);
+}
+
+/* El destino del enlace de salto recibe foco programático: se le da contorno visible */
+main:focus {
+  outline: var(--grosor-foco) solid var(--color-foco);
+  outline-offset: var(--separacion-foco);
+}
+
+/* ------------------------------------------------------------------------
+ * 3. Enlace "Saltar al contenido"
+ * Oculto fuera de pantalla hasta que recibe el foco del teclado.
+ * ---------------------------------------------------------------------- */
+.enlace-salto {
+  position: absolute;
+  left: var(--espacio-1);
+  top: -10rem;
+  z-index: 100;
+  padding: var(--espacio-1) var(--espacio-2);
+  min-height: var(--objetivo-tactil);
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-fondo);
+  color: var(--color-primario-oscuro);
+  font-weight: 700;
+}
+
+.enlace-salto:focus {
+  top: var(--espacio-1);
+}
+
+/* ------------------------------------------------------------------------
+ * 4. Cabecera y navegación
+ * Sin JavaScript la lista de enlaces se ve siempre; menu.js solo añade el
+ * botón de menú y colapsa la lista en móvil.
+ * ---------------------------------------------------------------------- */
+.cabecera {
+  background: var(--color-primario-oscuro);
+  color: var(--color-sobre-oscuro);
+}
+
+.cabecera__interior {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: var(--espacio-1) var(--espacio-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-1);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-1);
+  min-height: var(--objetivo-tactil);
+  color: var(--color-sobre-oscuro);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.marca:hover {
+  color: var(--color-sobre-oscuro);
+  text-decoration: underline;
+}
+
+.marca__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+}
+
+.menu-boton {
+  min-height: var(--objetivo-tactil);
+  min-width: var(--objetivo-tactil);
+  padding: 0 var(--espacio-2);
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-sobre-oscuro);
+  background: transparent;
+  /* Borde #ffffff sobre #003f63: 11,10:1 (>= 3:1 en componentes) */
+  border: 2px solid var(--color-sobre-oscuro);
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+
+/* El atributo hidden debe ganar a display, para que sin JS no se vea el botón */
+.menu-boton[hidden] {
+  display: none;
+}
+
+.navegacion {
+  flex-basis: 100%;
+}
+
+.menu-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-1);
+}
+
+.menu-lista a {
+  display: flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+  padding: 0 var(--espacio-2);
+  color: var(--color-sobre-oscuro);
+  border-radius: var(--radio);
+}
+
+.menu-lista a:hover {
+  background: var(--color-primario);
+  color: var(--color-sobre-oscuro);
+}
+
+/* Página actual: se marca también con un borde, no solo con el color */
+.menu-lista a[aria-current="page"] {
+  font-weight: 700;
+  border-bottom: 3px solid var(--color-sobre-oscuro);
+  border-radius: 0;
+}
+
+.cabecera a:focus-visible,
+.cabecera button:focus-visible,
+.pie a:focus-visible {
+  outline-color: var(--color-foco-sobre-oscuro);
+}
+
+/* Con JS el menú se colapsa en móvil; el atributo data-abierto lo gestiona menu.js */
+.navegacion[data-colapsable="true"][data-abierto="false"] .menu-lista {
+  display: none;
+}
+
+/* ------------------------------------------------------------------------
+ * 5. Contenido principal, pie y avisos
+ * ---------------------------------------------------------------------- */
+main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: var(--espacio-3) var(--espacio-2);
+}
+
+.pie {
+  background: var(--color-primario-oscuro);
+  color: var(--color-sobre-oscuro);
+  padding: var(--espacio-3) var(--espacio-2);
+}
+
+.pie__interior {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+}
+
+.pie a {
+  color: var(--color-enlace-pie);
+}
+
+.pie a:hover {
+  color: var(--color-sobre-oscuro);
+}
+
+.pie__enlaces {
+  list-style: none;
+  margin: 0 0 var(--espacio-2);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1) var(--espacio-3);
+}
+
+.pie__enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo-tactil);
+}
+
+.pie__nota {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Aviso visible: borde grueso y texto, no solo color (Req. 13.2) */
+.aviso {
+  padding: var(--espacio-2);
+  margin: 0 0 var(--espacio-3);
+  background: var(--color-aviso-fondo);
+  color: var(--color-texto);
+  border: 3px solid var(--color-aviso-borde);
+  border-radius: var(--radio);
+}
+
+.aviso strong {
+  display: block;
+}
+
+.texto-suave {
+  color: var(--color-texto-suave);
+}
+
+/* ------------------------------------------------------------------------
+ * 6. Botones y formularios (objetivos >= 44x44 px, Req. 11.10)
+ * ---------------------------------------------------------------------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--objetivo-tactil);
+  min-width: var(--objetivo-tactil);
+  padding: 0 var(--espacio-3);
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-sobre-primario);
+  background: var(--color-primario);
+  border: 2px solid var(--color-primario);
+  border-radius: var(--radio);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.boton:hover {
+  background: var(--color-primario-oscuro);
+  border-color: var(--color-primario-oscuro);
+  color: var(--color-sobre-primario);
+}
+
+/* Separación entre botones contiguos para evitar pulsaciones erróneas */
+.boton + .boton {
+  margin-left: var(--espacio-1);
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--objetivo-tactil);
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  border: 2px solid var(--color-borde-control);
+  border-radius: var(--radio);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.error {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------------
+ * 7. Tablas: tarjetas apiladas en móvil (Req. 12.3)
+ * Cada td lleva data-label con el nombre de su columna; la cabecera se oculta
+ * visualmente pero sigue disponible para lectores de pantalla.
+ * ---------------------------------------------------------------------- */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla caption {
+  text-align: left;
+  font-weight: 700;
+  padding: var(--espacio-1) 0;
+}
+
+/* Cabecera oculta solo visualmente (técnica "visually hidden") */
+.tabla thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tabla tr {
+  display: block;
+  margin-bottom: var(--espacio-2);
+  padding: var(--espacio-1) var(--espacio-2);
+  background: var(--color-fondo-suave);
+  border: 2px solid var(--color-borde-control);
+  border-radius: var(--radio);
+}
+
+.tabla td,
+.tabla tbody th {
+  display: block;
+  padding: 0.25rem 0;
+  text-align: left;
+}
+
+/* Etiqueta de cada dato, tomada del atributo data-label */
+.tabla td::before {
+  content: attr(data-label) ": ";
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------------
+ * 8. Tableta (min-width 768 px, BREAKPOINT_TABLETA)
+ * ---------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.65rem; }
+
+  main {
+    padding: var(--espacio-4) var(--espacio-3);
+  }
+
+  .cabecera__interior {
+    padding: var(--espacio-1) var(--espacio-3);
+  }
+
+  /* En tableta el menú se muestra en línea y el botón sobra */
+  .menu-boton,
+  .menu-boton[hidden] {
+    display: none;
+  }
+
+  .navegacion {
+    flex-basis: auto;
+  }
+
+  .navegacion[data-colapsable="true"][data-abierto="false"] .menu-lista,
+  .menu-lista {
+    display: flex;
+    flex-direction: row;
+    gap: var(--espacio-1);
+  }
+
+  /* Tabla clásica: se deshacen las tarjetas */
+  .tabla thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .tabla tr {
+    display: table-row;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  .tabla th,
+  .tabla td,
+  .tabla tbody th {
+    display: table-cell;
+    padding: var(--espacio-1) var(--espacio-2);
+    border-bottom: 1px solid var(--color-borde-control);
+  }
+
+  .tabla td::before {
+    content: none;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * 9. Escritorio (min-width 1024 px, BREAKPOINT_ESCRITORIO)
+ * ---------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  main {
+    padding: var(--espacio-4) 0;
+  }
+
+  .cabecera__interior {
+    padding: var(--espacio-1) 0;
+  }
+
+  .pie__interior {
+    padding: 0;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * 10. Movimiento reducido (Req. 11.11)
+ * Quien lo pide en su sistema no ve animaciones ni transiciones.
+ * ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * 11. Formularios reutilizables (partials/campo_formulario.html y similares)
+ * El error se indica con texto ("Error:"), borde grueso y borde discontinuo
+ * de la caja, no solo con el color (WCAG 1.4.1).
+ * ---------------------------------------------------------------------- */
+form {
+  max-width: 40rem;
+}
+
+.campo {
+  margin-bottom: var(--espacio-3);
+}
+
+.campo__obligatorio {
+  font-weight: 400;
+  color: var(--color-texto-suave);  /* sobre #ffffff: 8,86:1 */
+}
+
+.campo__ayuda {
+  margin: 0 0 0.25rem;
+  color: var(--color-texto-suave);
+  font-size: 1rem;
+}
+
+.campo__error {
+  margin: 0 0 0.25rem;
+  color: var(--color-error);        /* sobre #ffffff: 7,06:1 */
+  font-weight: 700;
+}
+
+.campo--error input[type="text"],
+.campo--error input[type="email"],
+.campo--error input[type="number"],
+.campo--error input[type="date"],
+.campo--error select,
+.campo--error textarea {
+  border-color: var(--color-error);
+  border-width: 4px;
+}
+
+.campo--error.campo--casilla {
+  padding: var(--espacio-1);
+  border: 3px dashed var(--color-error);
+  border-radius: var(--radio);
+}
+
+/* Casilla y etiqueta en línea; el área pulsable de la casilla es >= 44 px
+   gracias al padding del contenedor y a que la etiqueta también activa la casilla. */
+.campo--casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-1);
+}
+
+.campo--casilla input[type="checkbox"] {
+  flex: none;
+  margin: 0.6rem 0 0;
+}
+
+.campo--casilla label {
+  display: block;
+  min-height: var(--objetivo-tactil);
+  margin: 0;
+  padding: 0.5rem 0;
+  font-weight: 400;
+}
+
+.campo--casilla .campo__ayuda,
+.campo--casilla .campo__error {
+  margin-top: 0;
+}
+
+/* Resumen de errores: borde grueso y fondo suave, con enlaces a los campos */
+.resumen-errores {
+  padding: var(--espacio-2);
+  margin: 0 0 var(--espacio-3);
+  background: var(--color-fondo-suave);
+  border: 3px solid var(--color-error);
+  border-radius: var(--radio);
+}
+
+.resumen-errores h2 {
+  margin-top: 0;
+  color: var(--color-error);
+}
+
+.resumen-errores ul {
+  margin: 0;
+  padding-left: var(--espacio-3);
+}
+
+.resumen-errores a {
+  display: inline-block;
+  padding: 0.5rem 0;                /* alto del enlace >= 44 px con la línea */
+  min-height: var(--objetivo-tactil);
+}
+
+/* Mensaje de confirmación tras guardar (role="status") */
+.mensaje-exito {
+  padding: var(--espacio-2);
+  margin: 0 0 var(--espacio-3);
+  background: #d8f0dc;              /* texto #1a1a1a sobre este fondo: 14,0:1 */
+  color: var(--color-texto);
+  border: 3px solid var(--color-aviso-borde);
+  border-radius: var(--radio);
+  font-weight: 700;
+}
+
+/* Bloque de información básica de protección de datos */
+.bloque-datos {
+  margin: 0 0 var(--espacio-3);
+  padding: var(--espacio-2);
+  background: var(--color-fondo-suave);
+  border: 2px solid var(--color-borde-control);
+  border-radius: var(--radio);
+  font-size: 1rem;
+}
+
+.bloque-datos h2,
+.bloque-datos h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.bloque-datos dl,
+.ficha {
+  margin: 0;
+}
+
+.bloque-datos dt,
+.ficha dt {
+  font-weight: 700;
+}
+
+.bloque-datos dd,
+.ficha dd {
+  margin: 0 0 var(--espacio-1);
+}
+
+/* ------------------------------------------------------------------------
+ * 12. Impresión: sin navegación ni elementos interactivos
+ * ---------------------------------------------------------------------- */
+@media print {
+  .enlace-salto,
+  .cabecera nav,
+  .navegacion,
+  .menu-boton,
+  .pie__enlaces {
+    display: none !important;
+  }
+
+  body {
+    color: #000000;
+    background: #ffffff;
+    font-size: 12pt;
+  }
+
+  .cabecera,
+  .pie {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .marca {
+    color: #000000;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* Muestra la URL de los enlaces del contenido para que el papel sea útil */
+  main a[href^="http"]::after {
+    content: " (" attr(href) ")";
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * 13. Certificado de donación (RF-04)
+ * Pantalla: mobile-first desde 320 px, sin scroll horizontal (Req. 12.1).
+ * Los colores reutilizan las variables de contraste ya calculadas.
+ * ---------------------------------------------------------------------- */
+.formulario-en-linea {
+  display: inline-block;
+  margin: 0;
+}
+
+.certificado {
+  padding: var(--espacio-2);
+  background: var(--color-fondo);
+  border: 2px solid var(--color-borde-control);
+  border-radius: var(--radio);
+}
+
+.certificado__cabecera {
+  margin-bottom: var(--espacio-2);
+  padding-bottom: var(--espacio-1);
+  border-bottom: 3px solid var(--color-primario-oscuro);
+}
+
+.certificado__bloque {
+  margin-bottom: var(--espacio-2);
+}
+
+.certificado__bloque h2,
+.certificado__firma h2 {
+  margin-top: 0;
+}
+
+/* Listas de datos: etiqueta y valor apilados en móvil */
+.certificado__datos {
+  margin: 0;
+}
+
+.certificado__datos dt {
+  font-weight: 700;
+}
+
+.certificado__datos dd {
+  margin: 0 0 var(--espacio-1);
+}
+
+.certificado__firma {
+  margin-top: var(--espacio-3);
+}
+
+/* Espacio reservado para la firma y el sello del representante */
+.certificado__espacio-firma {
+  min-height: 6rem;
+  padding-top: var(--espacio-1);
+  border-bottom: 2px solid var(--color-texto);
+}
+
+.certificado__nota {
+  margin-top: var(--espacio-2);
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);   /* sobre #ffffff: 8,86:1 */
+}
+
+/* Instrucciones para guardar en PDF (RF-07): texto visible, contraste del texto base */
+.certificado__exportar {
+  margin-top: var(--espacio-2);
+  padding: var(--espacio-1) var(--espacio-2);
+  background: var(--color-fondo-suave);
+  border: 2px solid var(--color-borde-control);
+  border-radius: var(--radio);
+}
+
+.certificado__exportar h2 {
+  margin-top: 0;
+}
+
+.certificado__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-2);
+}
+
+@media (min-width: 768px) {
+  .certificado {
+    padding: var(--espacio-4);
+  }
+
+  /* En tableta, etiqueta y valor en dos columnas */
+  .certificado__datos > div {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: var(--espacio-2);
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * 14. Impresión del certificado
+ * Hoja A4, blanco y negro legible, sin navegación ni elementos interactivos.
+ * Se complementa con la sección 12 (reglas generales de impresión).
+ * ---------------------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 20mm;
+}
+
+@media print {
+  /* Se oculta todo lo que no es el documento: cabecera, menú, salto, pie,
+     botón Imprimir, enlaces de acción y mensajes (role="status"/"alert"). */
+  .enlace-salto,
+  .cabecera,
+  .pie,
+  .certificado__acciones,
+  .certificado__exportar,
+  .mensaje-exito,
+  .aviso {
+    display: none !important;
+  }
+
+  /* Un título no se queda solo al final de una página (RF-07: PDF sin cortes) */
+  .certificado h1,
+  .certificado h2 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* El total se imprime una sola vez, al final, y no en cada página */
+  .tabla.tabla--lineas tfoot {
+    display: table-row-group;
+  }
+
+  body {
+    display: block;
+    min-height: 0;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 1.4;
+    color: #000000;
+    background: #ffffff;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .certificado {
+    padding: 0;
+    border: 0;
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .certificado h1,
+  .certificado h2 {
+    color: #000000;
+  }
+
+  .certificado h1 {
+    font-size: 20pt;
+  }
+
+  .certificado h2 {
+    font-size: 13pt;
+    border-bottom: 1px solid #000000;
+  }
+
+  .certificado__cabecera {
+    border-bottom: 2px solid #000000;
+  }
+
+  /* No partir un bloque de datos ni el bloque de firma entre dos páginas */
+  .certificado__bloque,
+  .certificado__firma {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .certificado__nota {
+    font-size: 9pt;
+    color: #000000;
+  }
+
+  /* Tabla de donaciones del certificado anual (ver secci?n 16) */
+  /* Se restablece la presentación de tabla (la hoja A4 mide menos de 768 px
+     de ancho CSS y, sin esto, saldría como tarjetas apiladas). Los selectores
+     llevan dos clases para ganar a las reglas de .tabla en móvil. */
+  .tabla.tabla--lineas thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  .tabla.tabla--lineas tr {
+    display: table-row;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .tabla.tabla--lineas th,
+  .tabla.tabla--lineas td,
+  .tabla.tabla--lineas tbody th,
+  .tabla.tabla--lineas tfoot th,
+  .tabla.tabla--lineas tfoot td {
+    display: table-cell;
+    padding: 2pt 6pt;
+    text-align: left;
+    color: #000000;
+    border-bottom: 1px solid #000000;
+  }
+
+  .tabla.tabla--lineas td::before,
+  .tabla.tabla--lineas tbody th[data-label]::before,
+  .tabla.tabla--lineas tfoot td::before {
+    content: none;
+  }
+
+  .tabla.tabla--lineas caption {
+    color: #000000;
+  }
+
+  /* La cabecera se repite si la tabla ocupa más de una página */
+  .tabla.tabla--lineas thead {
+    display: table-header-group;
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * 15. Cuadro de mando de impacto (partials/cuadro_mando.html)
+ * Tarjetas de cifras, gráfico de barras en SVG y tabla alternativa.
+ * Contrastes: barra #005a8c sobre #ffffff = 7,39:1 (>= 3:1 en componentes);
+ * borde de barra #003f63 sobre #ffffff = 11,10:1; ejes #767676 sobre
+ * #ffffff = 4,54:1; texto del gráfico #1a1a1a sobre #ffffff = 17,40:1.
+ * La información no depende solo del color: cada barra tiene borde, etiqueta
+ * en el eje y su valor en la tabla.
+ * ---------------------------------------------------------------------- */
+.cifras {
+  list-style: none;
+  margin: 0 0 var(--espacio-3);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;   /* móvil: una tarjeta por fila */
+  gap: var(--espacio-2);
+}
+
+.cifra {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: var(--espacio-2);
+  background: var(--color-fondo-suave);
+  border: 2px solid var(--color-borde-control);
+  border-radius: var(--radio);
+}
+
+.cifra__etiqueta {
+  color: var(--color-texto-suave);  /* sobre #f2f6f9: 8,16:1 */
+}
+
+.cifra__valor {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-primario-oscuro);  /* sobre #f2f6f9: 10,22:1 */
+}
+
+.grafico {
+  margin: 0 0 var(--espacio-3);
+}
+
+/* width: 100% + viewBox: se adapta a cualquier ancho sin scroll horizontal */
+.grafico__svg {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  background: var(--color-fondo);
+}
+
+.grafico__barra {
+  fill: var(--color-primario);
+  stroke: var(--color-primario-oscuro);
+  stroke-width: 1;
+}
+
+.grafico__eje {
+  stroke: var(--color-borde-control);
+  stroke-width: 1.5;
+}
+
+.grafico__texto {
+  fill: var(--color-texto);
+  font-size: 12px;
+  font-family: var(--fuente-base);
+}
+
+/* Etiqueta de cada dato en la tabla apilada (la fila usa th scope="row") */
+.tabla tbody th[data-label]::before {
+  content: attr(data-label) ": ";
+}
+
+.tabla--evolucion tbody th {
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .cifras {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tabla tbody th[data-label]::before {
+    content: none;
+  }
+
+  .tabla tbody th {
+    text-align: left;
+  }
+
+  .tabla--evolucion {
+    max-width: 40rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cifras {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------------
+ * Portal público: portada, formulario "Dona" y confirmación (RF-05)
+ * ---------------------------------------------------------------------- */
+.portada__cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacio-2);
+  margin-bottom: var(--espacio-3);
+}
+.portada__logo {
+  width: 6rem;
+  height: 6rem;
+  max-width: 100%;
+  /* Fondo propio: el logo lleva un anillo blanco y debe verse sobre cualquier fondo */
+  background: var(--color-primario-oscuro);
+  border-radius: 50%;
+}
+.portada__donar {
+  margin: var(--espacio-3) 0;
+}
+/* Botón de llamada a la acción: más grande que el mínimo de 44 px */
+.boton--grande {
+  min-height: 3.25rem;
+  padding: 0 var(--espacio-4);
+  font-size: 1.25rem;
+}
+.portada__contacto {
+  margin: 0;
+}
+.portada__contacto dt {
+  font-weight: 700;
+}
+.portada__contacto dd {
+  margin: 0 0 var(--espacio-1);
+  overflow-wrap: anywhere;
+}
+/* La misión conserva los saltos de línea que escribió la entidad */
+.portada__mision {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.confirmacion__acciones {
+  margin: var(--espacio-3) 0;
+}
+
+/* ------------------------------------------------------------------------
+ * 16. Tabla de donaciones del certificado anual (RF-06)
+ * Reutiliza .tabla (tarjetas apiladas en móvil, tabla desde 768 px). Aquí
+ * solo se cubre lo que .tabla no trae: la fila de total (tfoot). Para la
+ * impresión (el ancho útil de A4, < 768 px, activaría las tarjetas y el
+ * documento legal debe imprimirse como tabla) las reglas están dentro del
+ * bloque de impresión de la sección 14. Contraste: texto #1a1a1a sobre
+ * #f2f6f9 / #ffffff (>= 17:1).
+ * ---------------------------------------------------------------------- */
+.tabla--lineas tfoot th,
+.tabla--lineas tfoot td {
+  display: block;
+  padding: 0.25rem 0;
+  text-align: left;
+  font-weight: 700;
+}
+
+/* Etiqueta del importe total en la tarjeta móvil, igual que el resto de datos */
+.tabla--lineas tfoot td::before {
+  content: attr(data-label) ": ";
+}
+
+@media (min-width: 768px) {
+  .tabla.tabla--lineas tfoot th,
+  .tabla.tabla--lineas tfoot td {
+    display: table-cell;
+    padding: var(--espacio-1) var(--espacio-2);
+    border-top: 2px solid var(--color-texto);
+  }
+
+  .tabla.tabla--lineas tfoot td::before {
+    content: none;
+  }
+}

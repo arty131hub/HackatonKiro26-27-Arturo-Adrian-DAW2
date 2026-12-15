@@ -1,0 +1,44 @@
+{# Confirmación de la donación (RF-05, Req. 5.4).
+   Variables: resumen (ResumenConfirmacion o None), token (o None).
+   Con token hay certificado: se muestra el resumen y el botón de descarga.
+   Sin token la entidad no está acogida: se explica sin mostrar errores técnicos.
+   Nunca se muestra el NIF completo, solo enmascarado. #}
+{% extends "base.html" %}
+{% block titulo %}Gracias por tu donación · Donaciones Unicef (caso ficticio){% endblock %}
+{% block contenido %}
+  <h1>Gracias por tu donación</h1>
+  {% include "partials/aviso_ficticio.html" %}
+  {% if resumen %}
+  <p class="mensaje-exito" role="status">Tu donación se ha registrado y tu certificado está listo.</p>
+  <section aria-labelledby="titulo-resumen">
+    <h2 id="titulo-resumen">Resumen de tu donación</h2>
+    <dl class="ficha">
+      <dt>Donante</dt>
+      <dd>{{ resumen.nombre }} ({{ resumen.nif_enmascarado }})</dd>
+      <dt>Importe</dt>
+      <dd>{{ resumen.importe }}</dd>
+      <dt>Fecha</dt>
+      <dd>{{ resumen.fecha }}</dd>
+      <dt>Forma de pago</dt>
+      <dd>{{ resumen.forma_pago }}</dd>
+    </dl>
+  </section>
+  <p class="confirmacion__acciones">
+    {# Hoy abre la vista imprimible; la descarga en PDF llegará en la tarea 11.3 #}
+    <a class="boton" href="{{ url_for('publico.descargar_certificado', token=token) }}">Descargar mi certificado</a>
+  </p>
+  <p class="texto-suave">Guarda esta dirección: es la única forma de volver a tu certificado.</p>
+  {% else %}
+  <p class="mensaje-exito" role="status">Tu donación se ha registrado correctamente.</p>
+  <section aria-labelledby="titulo-sin-certificado">
+    <h2 id="titulo-sin-certificado">Certificado no disponible</h2>
+    <p>
+      Por ahora no podemos ofrecerte un certificado para deducir esta donación en el IRPF:
+      la entidad todavía no consta como acogida al régimen fiscal de la Ley 49/2002,
+      que es el requisito para emitirlo. Si tienes dudas, puedes
+      preguntar a la entidad con los datos de contacto de la página de inicio.
+    </p>
+  </section>
+  {% endif %}
+  <p><a href="{{ url_for('publico.inicio') }}">Volver al inicio</a></p>
+{% endblock %}

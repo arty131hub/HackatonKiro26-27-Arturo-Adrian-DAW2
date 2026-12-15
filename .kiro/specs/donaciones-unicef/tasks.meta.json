@@ -1,0 +1,277 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Crear estructura de carpetas, `config.py`, `db.py`, `create_app()` y esquema SQL": [
+      {
+        "executionId": "80fe3e59-3406-4127-bec4-708a58933ab4",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797324984220
+      },
+      {
+        "executionId": "80fe3e59-3406-4127-bec4-708a58933ab4",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797325168383
+      }
+    ],
+    "1.2 Crear `base.html`, parciales y CSS propio con variables": [
+      {
+        "executionId": "80fe3e59-3406-4127-bec4-708a58933ab4",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797325180880
+      },
+      {
+        "executionId": "80fe3e59-3406-4127-bec4-708a58933ab4",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797325352470
+      }
+    ],
+    "2.1 Implementar `domain/nif.py` y `domain/enmascarado.py`": [
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797325397512
+      },
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797325570345
+      }
+    ],
+    "4.1 Implementar `domain/importes.py` y `domain/donacion.py`": [
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797325578090
+      },
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797325773078
+      }
+    ],
+    "2.5 Implementar dominio, servicio, blueprint y plantilla de la ficha de entidad": [
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797325788812
+      },
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797326261462
+      }
+    ],
+    "2. [NÚCLEO] Ficha de la entidad (RF-01) y validación de identificadores": [
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797326261516
+      }
+    ],
+    "3.1 Implementar dominio, servicio, blueprint y plantillas de donantes": [
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797326273744
+      },
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797326462631
+      }
+    ],
+    "3. [NÚCLEO] Alta y edición de donantes (RF-02)": [
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797326462682
+      }
+    ],
+    "4.6 Implementar servicio, blueprint y plantilla de registro de donaciones": [
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797326474518
+      },
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797326785482
+      }
+    ],
+    "4. [NÚCLEO] Registro de donaciones en dinero (RF-03)": [
+      {
+        "executionId": "ee98be4a-474f-42bb-a392-faf31a8d2b73",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797326785519
+      }
+    ],
+    "6.1 Implementar `domain/certificado.py`": [
+      {
+        "executionId": "72f92957-c586-481e-9102-7433dfd03fad",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797326857265
+      },
+      {
+        "executionId": "72f92957-c586-481e-9102-7433dfd03fad",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797326953009
+      }
+    ],
+    "6.2 Implementar `certificados_service.emitir_individual`": [
+      {
+        "executionId": "72f92957-c586-481e-9102-7433dfd03fad",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797326962653
+      },
+      {
+        "executionId": "72f92957-c586-481e-9102-7433dfd03fad",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797327109351
+      }
+    ],
+    "6.3 Crear ruta y plantilla imprimible del certificado": [
+      {
+        "executionId": "72f92957-c586-481e-9102-7433dfd03fad",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797327121137
+      },
+      {
+        "executionId": "72f92957-c586-481e-9102-7433dfd03fad",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797327321497
+      }
+    ],
+    "6. [NÚCLEO] Certificado individual imprimible (RF-04)": [
+      {
+        "executionId": "72f92957-c586-481e-9102-7433dfd03fad",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797327321540
+      }
+    ],
+    "7.1 Implementar `dashboard_service` y su vista": [
+      {
+        "executionId": "4b4dc7b1-e191-446f-807a-9aa29627fb14",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797327366176
+      },
+      {
+        "executionId": "4b4dc7b1-e191-446f-807a-9aa29627fb14",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797327567608
+      }
+    ],
+    "7.2 Implementar el blueprint público": [
+      {
+        "executionId": "4b4dc7b1-e191-446f-807a-9aa29627fb14",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797327583060
+      },
+      {
+        "executionId": "4b4dc7b1-e191-446f-807a-9aa29627fb14",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797328230174
+      }
+    ],
+    "7. [NÚCLEO] Página pública, alta y donación del donante, y dashboard (RF-05)": [
+      {
+        "executionId": "4b4dc7b1-e191-446f-807a-9aa29627fb14",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797328230223
+      }
+    ],
+    "11.1 Implementar el certificado anual (RF-06)": [
+      {
+        "executionId": "98ea3a23-3a06-4a43-bb0a-8236dddc690d",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797329144157
+      },
+      {
+        "executionId": "98ea3a23-3a06-4a43-bb0a-8236dddc690d",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797329883613
+      }
+    ],
+    "11.3 Implementar `pdf_service` y rutas `.pdf` (RF-07)": [
+      {
+        "executionId": "98ea3a23-3a06-4a43-bb0a-8236dddc690d",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797329901141
+      },
+      {
+        "executionId": "98ea3a23-3a06-4a43-bb0a-8236dddc690d",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797330146633
+      }
+    ],
+    "11.4 Implementar donaciones periódicas (RF-08)": [
+      {
+        "executionId": "98ea3a23-3a06-4a43-bb0a-8236dddc690d",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797330168857
+      },
+      {
+        "executionId": "98ea3a23-3a06-4a43-bb0a-8236dddc690d",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797330754717
+      }
+    ],
+    "11. [MEJORA] Certificado anual, PDF y donaciones periódicas (RF-06, RF-07, RF-08)": [
+      {
+        "executionId": "98ea3a23-3a06-4a43-bb0a-8236dddc690d",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797330754757
+      }
+    ],
+    "9.1 Implementar `scripts/seed.py` y `data/datos_sinteticos.sql`": [
+      {
+        "executionId": "861bb21f-02be-4844-b876-b8c8b2fb94c2",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797330799656
+      },
+      {
+        "executionId": "861bb21f-02be-4844-b876-b8c8b2fb94c2",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797330941325
+      }
+    ],
+    "13.2 Documentar la revisión manual de accesibilidad y responsive en `docs/revision-accesibilidad.md`": [
+      {
+        "executionId": "861bb21f-02be-4844-b876-b8c8b2fb94c2",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797330807483
+      },
+      {
+        "executionId": "861bb21f-02be-4844-b876-b8c8b2fb94c2",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797330942315
+      }
+    ],
+    "9. [NÚCLEO] Datos sintéticos y script de seed": [
+      {
+        "executionId": "861bb21f-02be-4844-b876-b8c8b2fb94c2",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797330941384
+      }
+    ],
+    "13.1 Escribir `README.md` en español": [
+      {
+        "executionId": "861bb21f-02be-4844-b876-b8c8b2fb94c2",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797330956580
+      },
+      {
+        "executionId": "861bb21f-02be-4844-b876-b8c8b2fb94c2",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797331015049
+      }
+    ],
+    "13. Documentación y revisión final": [
+      {
+        "executionId": "861bb21f-02be-4844-b876-b8c8b2fb94c2",
+        "chatSessionId": "sess_3d19b36d-3f01-479d-b82b-b6bd8dc65338",
+        "timestamp": 1797331015104
+      }
+    ]
+  }
+}

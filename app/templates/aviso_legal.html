@@ -1,0 +1,41 @@
+{# Aviso legal orientativo (LSSI art. 10). Datos del responsable ficticios. #}
+{% extends "base.html" %}
+
+{% block titulo %}Aviso legal · Donaciones Unicef (caso ficticio){% endblock %}
+
+{% block contenido %}
+  <h1>Aviso legal</h1>
+  {% include "partials/aviso_borrador.html" %}
+
+  <h2>Datos identificativos del responsable</h2>
+  <p>
+    Información general exigida por el artículo 10 de la Ley 34/2002, de servicios
+    de la sociedad de la información y de comercio electrónico (LSSI). Todos los
+    datos son <strong>ficticios</strong>.
+  </p>
+  <ul>
+    <li>Denominación: Fundación Ejemplo para la Infancia (caso ficticio inspirado en Unicef, NO oficial).</li>
+    <li>NIF: G00000000 (ficticio).</li>
+    <li>Domicilio: Calle Ficticia 1, 28000 Madrid, España (ficticio).</li>
+    <li>Correo electrónico de contacto: contacto@ejemplo.invalid (ficticio).</li>
+    <li>Inscripción registral: Registro de Fundaciones, nº 0000 (ficticio).</li>
+  </ul>
+
+  <h2>Objeto y condiciones de uso</h2>
+  <p>
+    Este sitio es una aplicación de demostración para registrar donaciones y
+    emitir certificados. No se realizan cobros ni se tramitan donaciones reales.
+  </p>
+
+  <h2>Propiedad intelectual</h2>
+  <p>
+    Los contenidos y el logotipo son ficticios. Unicef es una marca de sus
+    titulares y este proyecto no está vinculado a ella.
+  </p>
+
+  <h2>Responsabilidad</h2>
+  <p>
+    Los textos de esta página son orientativos y no constituyen asesoramiento
+    jurídico. No tienen valor jurídico hasta que un profesional los revise.
+  </p>
+{% endblock %}

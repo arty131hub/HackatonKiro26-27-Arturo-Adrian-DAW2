@@ -1,0 +1,13 @@
+{# Aviso cuando no se puede emitir un certificado (Req. 1.5 y 4.10).
+   Variable: mensaje. La respuesta lleva HTTP 409 y no se crea ningún certificado. #}
+{% extends "base.html" %}
+{% block titulo %}Certificado no emitido · Donaciones Unicef (caso ficticio){% endblock %}
+{% block contenido %}
+  <h1>Certificado no emitido</h1>
+  <p class="aviso" role="alert">{{ mensaje }}.</p>
+  {# El enlace a la ficha solo se ofrece si el motivo es la entidad no acogida #}
+  {% if enlace_entidad|default(true) %}
+  <p><a class="boton" href="{{ url_for('entidad.ficha') }}">Corregir la ficha de la entidad</a></p>
+  {% endif %}
+  <p><a href="{{ volver_url or url_for('donaciones.listado') }}">{{ volver_texto or 'Volver al listado de donaciones' }}</a></p>
+{% endblock %}

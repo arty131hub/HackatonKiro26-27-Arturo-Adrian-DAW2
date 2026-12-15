@@ -1,0 +1,45 @@
+{# Listado de donantes (RF-02). Variables: donantes (con NIF ya enmascarado), guardado.
+   Solo presentación: el enmascarado se hace en el servicio. #}
+{% extends "base.html" %}
+
+{% block titulo %}Donantes · Donaciones Unicef (caso ficticio){% endblock %}
+
+{% block contenido %}
+  <h1>Donantes</h1>
+
+  {% if guardado %}
+  <p class="mensaje-exito" role="status">El donante se ha guardado correctamente.</p>
+  {% endif %}
+
+  <p><a class="boton" href="{{ url_for('donantes.nuevo') }}">Nuevo donante</a></p>
+
+  {% if donantes %}
+  <table class="tabla">
+    <caption>Listado de donantes registrados</caption>
+    <thead>
+      <tr>
+        <th scope="col">Nombre o razón social</th>
+        <th scope="col">NIF (parcial)</th>
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for donante in donantes %}
+      <tr>
+        <td data-label="Nombre o razón social">{{ donante.nombre_razon_social }}</td>
+        <td data-label="NIF (parcial)">{{ donante.nif_enmascarado }}</td>
+        <td data-label="Acciones">
+          <a href="{{ url_for('donantes.editar_formulario', id_donante=donante.id) }}"
+             aria-label="Editar donante {{ donante.nombre_razon_social }}">Editar</a>
+          {# Histórico de donaciones: desde aquí se emite el certificado anual (RF-06) #}
+          <a href="{{ url_for('donaciones.listado', donante=donante.id) }}"
+             aria-label="Histórico de donaciones y certificado anual de {{ donante.nombre_razon_social }}">Histórico</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Todavía no hay donantes registrados.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,118 @@
+{# Histórico de un donante (RF-08.5): donaciones por fecha, totales por ejercicio,
+   periódicas activas y panel del certificado anual (RF-06).
+   Variables (todo ya preparado, sin lógica de negocio): nombre_donante, id_donante,
+   donaciones (fecha, importe, forma_pago, periodicidad), totales (ejercicio,
+   num_donaciones, total), total_general, num_donaciones, periodicas (con
+   etiqueta_finalizar), finalizada, avisos, opciones_ejercicio, anuales.
+   Solo presentación. #}
+{% extends "base.html" %}
+{% block titulo %}Histórico de {{ nombre_donante }} · Donaciones Unicef (caso ficticio){% endblock %}
+{% block contenido %}
+  <h1>Histórico de {{ nombre_donante }}</h1>
+  {% if finalizada %}
+  <p class="mensaje-exito" role="status">La donación periódica se ha finalizado correctamente.</p>
+  {% endif %}
+  {% include "partials/aviso_anual_obsoleto.html" %}
+  <p>
+    <a class="boton" href="{{ url_for('donaciones.nueva') }}">Nueva donación</a>
+    <a href="{{ url_for('donantes.listado') }}">Volver a donantes</a>
+  </p>
+
+  <section aria-labelledby="titulo-donaciones">
+    <h2 id="titulo-donaciones">Donaciones</h2>
+    {% if donaciones %}
+    <table class="tabla">
+      <caption>Donaciones de {{ nombre_donante }}, de la más antigua a la más reciente</caption>
+      <thead>
+        <tr>
+          <th scope="col">Fecha</th>
+          <th scope="col">Importe</th>
+          <th scope="col">Forma de pago</th>
+          <th scope="col">Periodicidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for donacion in donaciones %}
+        <tr>
+          <td data-label="Fecha">{{ donacion.fecha }}</td>
+          <td data-label="Importe">{{ donacion.importe }}</td>
+          <td data-label="Forma de pago">{{ donacion.forma_pago }}</td>
+          <td data-label="Periodicidad">{{ donacion.periodicidad }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>Este donante todavía no tiene donaciones registradas.</p>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="titulo-totales">
+    <h2 id="titulo-totales">Totales por ejercicio</h2>
+    {% if totales %}
+    <table class="tabla">
+      <caption>Número de donaciones e importe total de {{ nombre_donante }} por ejercicio</caption>
+      <thead>
+        <tr>
+          <th scope="col">Ejercicio</th>
+          <th scope="col">Nº de donaciones</th>
+          <th scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for total in totales %}
+        <tr>
+          <td data-label="Ejercicio">{{ total.ejercicio }}</td>
+          <td data-label="Nº de donaciones">{{ total.num_donaciones }}</td>
+          <td data-label="Total">{{ total.total }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p><strong>Total general:</strong> {{ total_general }} en {{ num_donaciones }} {{ "donación" if num_donaciones == 1 else "donaciones" }}.</p>
+    {% else %}
+    <p>Sin totales: todavía no hay donaciones.</p>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="titulo-periodicas">
+    <h2 id="titulo-periodicas">Donaciones periódicas activas</h2>
+    {% if periodicas %}
+    <table class="tabla">
+      <caption>Donaciones periódicas activas de {{ nombre_donante }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Inicio</th>
+          <th scope="col">Importe</th>
+          <th scope="col">Forma de pago</th>
+          <th scope="col">Periodicidad</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for periodica in periodicas %}
+        <tr>
+          <td data-label="Inicio">{{ periodica.fecha_inicio }}</td>
+          <td data-label="Importe">{{ periodica.importe }}</td>
+          <td data-label="Forma de pago">{{ periodica.forma_pago }}</td>
+          <td data-label="Periodicidad">{{ periodica.periodicidad }}</td>
+          <td data-label="Acciones">
+            <form class="formulario-en-linea" method="post"
+                  action="{{ url_for('historico.finalizar', id_periodica=periodica.id) }}">
+              {# TODO (tarea 1.3): campo oculto con el token CSRF. #}
+              <button type="submit" class="boton"
+                      aria-label="{{ periodica.etiqueta_finalizar }}">Finalizar</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>Este donante no tiene donaciones periódicas activas.</p>
+    {% endif %}
+  </section>
+
+  {# Certificado anual (RF-06) #}
+  {% include "partials/certificado_anual_panel.html" %}
+{% endblock %}

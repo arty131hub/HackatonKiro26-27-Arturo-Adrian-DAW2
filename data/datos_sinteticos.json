@@ -1,0 +1,247 @@
+{
+  "_aviso": "TODOS LOS DATOS SON FICTICIOS Y SINTÉTICOS. Unicef (demo) es un caso ficticio, no oficial. Ningún NIF ni dato personal es real.",
+  "entidad": {
+    "denominacion": "Unicef (demo)",
+    "nif": "G00000000",
+    "domicilio": "Calle Ficticia 0, 00000 Ciudad Demo",
+    "acogida_ley_49_2002": true,
+    "mision": "Entidad ficticia de demostración: ninguna actividad real.",
+    "destino_donaciones": "Fines ficticios de demostración.",
+    "contacto_email": "contacto@unicef-demo.example",
+    "contacto_telefono": "600 000 000"
+  },
+  "donantes": [
+    {
+      "nombre_razon_social": "Ana Ficticia Pérez",
+      "nif": "00000001R",
+      "domicilio_fiscal": "Calle Ficticia 1, 00000 Ciudad Demo"
+    },
+    {
+      "nombre_razon_social": "Beto Inventado Gómez",
+      "nif": "00000002W",
+      "domicilio_fiscal": "Calle Ficticia 2, 00000 Ciudad Demo"
+    },
+    {
+      "nombre_razon_social": "Carla Muestra Ruiz",
+      "nif": "00000003A",
+      "domicilio_fiscal": "Calle Ficticia 3, 00000 Ciudad Demo"
+    },
+    {
+      "nombre_razon_social": "Darío Demo López",
+      "nif": "00000004G",
+      "domicilio_fiscal": "Calle Ficticia 4, 00000 Ciudad Demo"
+    },
+    {
+      "nombre_razon_social": "Eva Sintética Mora",
+      "nif": "00000005M",
+      "domicilio_fiscal": "Calle Ficticia 5, 00000 Ciudad Demo"
+    },
+    {
+      "nombre_razon_social": "Fermín Ejemplo Díaz",
+      "nif": "00000006Y",
+      "domicilio_fiscal": "Calle Ficticia 6, 00000 Ciudad Demo"
+    },
+    {
+      "nombre_razon_social": "Papelería Ficticia S.L. (demo)",
+      "nif": "B00000018",
+      "domicilio_fiscal": "Calle Ficticia 7, 00000 Ciudad Demo"
+    },
+    {
+      "nombre_razon_social": "Taller Inventado S.L. (demo)",
+      "nif": "B00000026",
+      "domicilio_fiscal": "Calle Ficticia 8, 00000 Ciudad Demo"
+    },
+    {
+      "nombre_razon_social": "Gala Prueba Soler",
+      "nif": "00000008P",
+      "domicilio_fiscal": "Calle Ficticia 9, 00000 Ciudad Demo"
+    },
+    {
+      "nombre_razon_social": "Hugo Simulado Vega",
+      "nif": "00000009D",
+      "domicilio_fiscal": "Calle Ficticia 10, 00000 Ciudad Demo"
+    }
+  ],
+  "donaciones": [
+    {
+      "nif_donante": "00000001R",
+      "fecha": "2023-02-07",
+      "importe": "10.00",
+      "forma_pago": "transferencia"
+    },
+    {
+      "nif_donante": "00000002W",
+      "fecha": "2023-03-08",
+      "importe": "100.00",
+      "forma_pago": "tarjeta"
+    },
+    {
+      "nif_donante": "00000003A",
+      "fecha": "2023-05-10",
+      "importe": "60.25",
+      "forma_pago": "domiciliacion"
+    },
+    {
+      "nif_donante": "00000004G",
+      "fecha": "2023-06-11",
+      "importe": "75.00",
+      "forma_pago": "efectivo"
+    },
+    {
+      "nif_donante": "00000005M",
+      "fecha": "2023-08-13",
+      "importe": "50.00",
+      "forma_pago": "bizum"
+    },
+    {
+      "nif_donante": "00000006Y",
+      "fecha": "2023-09-14",
+      "importe": "30.00",
+      "forma_pago": "transferencia"
+    },
+    {
+      "nif_donante": "B00000018",
+      "fecha": "2023-10-15",
+      "importe": "200.00",
+      "forma_pago": "tarjeta"
+    },
+    {
+      "nif_donante": "B00000026",
+      "fecha": "2023-11-16",
+      "importe": "25.50",
+      "forma_pago": "domiciliacion"
+    },
+    {
+      "nif_donante": "00000008P",
+      "fecha": "2023-12-17",
+      "importe": "15.75",
+      "forma_pago": "efectivo"
+    },
+    {
+      "nif_donante": "00000009D",
+      "fecha": "2023-01-06",
+      "importe": "12.00",
+      "forma_pago": "bizum"
+    },
+    {
+      "nif_donante": "00000001R",
+      "fecha": "2024-02-07",
+      "importe": "10.00",
+      "forma_pago": "transferencia"
+    },
+    {
+      "nif_donante": "00000002W",
+      "fecha": "2024-03-08",
+      "importe": "100.00",
+      "forma_pago": "tarjeta"
+    },
+    {
+      "nif_donante": "00000003A",
+      "fecha": "2024-05-10",
+      "importe": "60.25",
+      "forma_pago": "domiciliacion"
+    },
+    {
+      "nif_donante": "00000004G",
+      "fecha": "2024-06-11",
+      "importe": "75.00",
+      "forma_pago": "efectivo"
+    },
+    {
+      "nif_donante": "00000005M",
+      "fecha": "2024-08-13",
+      "importe": "50.00",
+      "forma_pago": "bizum"
+    },
+    {
+      "nif_donante": "00000006Y",
+      "fecha": "2024-09-14",
+      "importe": "30.00",
+      "forma_pago": "transferencia"
+    },
+    {
+      "nif_donante": "B00000018",
+      "fecha": "2024-10-15",
+      "importe": "200.00",
+      "forma_pago": "tarjeta"
+    },
+    {
+      "nif_donante": "B00000026",
+      "fecha": "2024-11-16",
+      "importe": "25.50",
+      "forma_pago": "domiciliacion"
+    },
+    {
+      "nif_donante": "00000008P",
+      "fecha": "2024-12-17",
+      "importe": "15.75",
+      "forma_pago": "efectivo"
+    },
+    {
+      "nif_donante": "00000009D",
+      "fecha": "2024-01-06",
+      "importe": "12.00",
+      "forma_pago": "bizum"
+    },
+    {
+      "nif_donante": "00000001R",
+      "fecha": "2025-02-07",
+      "importe": "10.00",
+      "forma_pago": "transferencia"
+    },
+    {
+      "nif_donante": "00000002W",
+      "fecha": "2025-03-08",
+      "importe": "100.00",
+      "forma_pago": "tarjeta"
+    },
+    {
+      "nif_donante": "00000003A",
+      "fecha": "2025-05-10",
+      "importe": "60.25",
+      "forma_pago": "domiciliacion"
+    },
+    {
+      "nif_donante": "00000004G",
+      "fecha": "2025-06-11",
+      "importe": "75.00",
+      "forma_pago": "efectivo"
+    },
+    {
+      "nif_donante": "00000005M",
+      "fecha": "2025-08-13",
+      "importe": "50.00",
+      "forma_pago": "bizum"
+    },
+    {
+      "nif_donante": "00000006Y",
+      "fecha": "2025-09-14",
+      "importe": "30.00",
+      "forma_pago": "transferencia"
+    },
+    {
+      "nif_donante": "B00000018",
+      "fecha": "2025-10-15",
+      "importe": "200.00",
+      "forma_pago": "tarjeta"
+    },
+    {
+      "nif_donante": "B00000026",
+      "fecha": "2025-11-16",
+      "importe": "25.50",
+      "forma_pago": "domiciliacion"
+    },
+    {
+      "nif_donante": "00000008P",
+      "fecha": "2025-12-17",
+      "importe": "15.75",
+      "forma_pago": "efectivo"
+    },
+    {
+      "nif_donante": "00000009D",
+      "fecha": "2025-01-06",
+      "importe": "12.00",
+      "forma_pago": "bizum"
+    }
+  ]
+}

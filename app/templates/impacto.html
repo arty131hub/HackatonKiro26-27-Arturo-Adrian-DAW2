@@ -1,0 +1,11 @@
+{# Página de impacto (RF-05). Variable: cuadro (VistaCuadroMando). #}
+{% extends "base.html" %}
+{% block titulo %}Impacto · Donaciones Unicef (caso ficticio){% endblock %}
+{% block contenido %}
+  <h1>Impacto</h1>
+  <div class="aviso" role="note">
+    <strong>Datos sintéticos · caso ficticio y no oficial</strong>
+    Unicef es un caso ficticio y no oficial. Todas las cifras proceden de datos de demostración.
+  </div>
+  {% include "partials/cuadro_mando.html" %}
+{% endblock %}

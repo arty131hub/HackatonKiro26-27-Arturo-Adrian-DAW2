@@ -1,0 +1,14 @@
+{# Resumen de errores de un formulario con enlaces a cada campo (WCAG 3.3.1).
+   Variable: errores (dict campo -> mensaje). Cada enlace apunta a "#campo-<nombre>".
+   No lleva role="alert": cada error ya lo tiene junto a su campo y se
+   anunciaría dos veces. Va justo después del h1 para leerse el primero. #}
+{% if errores %}
+<section class="resumen-errores" aria-labelledby="titulo-resumen-errores">
+  <h2 id="titulo-resumen-errores">Hay {{ errores|length }} {{ "error" if errores|length == 1 else "errores" }} en el formulario</h2>
+  <ul>
+    {% for campo, mensaje in errores.items() %}
+    <li><a href="#campo-{{ campo }}">{{ mensaje }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

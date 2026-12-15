@@ -1,0 +1,23 @@
+{# Casilla de consentimiento RGPD (Req. 13.4, 13.5, 11.6, 11.7).
+   Se pinta SIEMPRE sin marcar, también al reenviar el formulario con errores:
+   la plantilla no recibe ningún valor para ella y nunca emite "checked".
+   Uso:
+     {% from "partials/campo_consentimiento.html" import campo_consentimiento %}
+     {{ campo_consentimiento(version_politica, errores.get("consentimiento")) }} #}
+
+{% macro campo_consentimiento(version, error=none, nombre="consentimiento") %}
+{% set id_campo = "campo-" ~ nombre %}
+{% set id_error = "error-" ~ nombre %}
+<div class="campo campo--casilla{% if error %} campo--error{% endif %}">
+  <input type="checkbox" id="{{ id_campo }}" name="{{ nombre }}" value="si"
+         aria-required="true"
+         {% if error %}aria-invalid="true" aria-describedby="{{ id_error }}"{% endif %}>
+  <div>
+    <label for="{{ id_campo }}">
+      He leído y acepto la <a href="{{ url_for('legal.privacidad') }}">política de privacidad</a>
+      (versión {{ version }}) <span class="campo__obligatorio">(obligatorio)</span>
+    </label>
+    {% if error %}<p class="campo__error" id="{{ id_error }}" role="alert"><span class="campo__error-prefijo">Error:</span> {{ error }}</p>{% endif %}
+  </div>
+</div>
+{% endmacro %}

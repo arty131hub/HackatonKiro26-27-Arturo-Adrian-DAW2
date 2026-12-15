@@ -1,0 +1,30 @@
+{# Formulario de alta y edición de donaciones (RF-03).
+   Variables: titulo, accion, texto_boton, valores, errores, opciones_donante,
+   opciones_forma_pago, opciones_periodicidad (pares valor/texto ya preparados),
+   mostrar_periodicidad (solo en el alta), version_politica.
+   Solo presentación. #}
+{% extends "base.html" %}
+{% from "partials/campo_formulario.html" import campo_texto, campo_select %}
+{% from "partials/campo_consentimiento.html" import campo_consentimiento %}
+{% block titulo %}{{ titulo }} · Donaciones Unicef (caso ficticio){% endblock %}
+{% block contenido %}
+  <h1>{{ titulo }}</h1>
+  {% include "partials/resumen_errores.html" %}
+  <form method="post" action="{{ accion }}" novalidate>
+    {# TODO (tarea 1.3): añadir aquí el campo oculto con el token CSRF. #}
+    {{ campo_select("donante", "Donante", opciones_donante, valores.donante, errores.get("donante"), opcion_vacia="Seleccione un donante") }}
+    {{ campo_texto("fecha", "Fecha de la donación", valores.fecha, errores.get("fecha"), tipo="date") }}
+    {{ campo_texto("importe", "Importe en euros", valores.importe, errores.get("importe"), ayuda="Hasta dos decimales, por ejemplo 25,50", inputmode="decimal") }}
+    {{ campo_select("forma_pago", "Forma de pago", opciones_forma_pago, valores.forma_pago, errores.get("forma_pago")) }}
+    {% if mostrar_periodicidad %}
+    {# Periodicidad (RF-08): "Única" registra una donación puntual; mensual o anual crea
+       además una donación periódica cuya fecha de inicio es la fecha de arriba. #}
+    {{ campo_select("periodicidad", "Periodicidad", opciones_periodicidad, valores.periodicidad, errores.get("periodicidad"), ayuda="Única registra una sola donación. Mensual o anual registra ahora la primera donación, con la fecha indicada; las siguientes se generan después con el script de periódicas.") }}
+    {% endif %}
+    {% set finalidad_tratamiento = "Registrar la donación, asociarla al donante y emitir sus certificados fiscales." %}
+    {% include "partials/bloque_proteccion_datos.html" %}
+    {{ campo_consentimiento(version_politica, errores.get("consentimiento")) }}
+    <button type="submit" class="boton">{{ texto_boton }}</button>
+    <a href="{{ url_for('donaciones.listado') }}">Volver al listado</a>
+  </form>
+{% endblock %}

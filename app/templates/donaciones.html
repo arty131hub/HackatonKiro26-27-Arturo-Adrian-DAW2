@@ -1,0 +1,67 @@
+{# Listado de donaciones (RF-03) o histórico de un donante (RF-08.5).
+   Variables: titulo, nombre_donante (None si no hay filtro), donaciones (filas
+   con fecha, importe, forma de pago y NIF ya formateados), guardado.
+   Solo presentación: formato y enmascarado se hacen en servicio y ruta. #}
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }} · Donaciones Unicef (caso ficticio){% endblock %}
+{% block contenido %}
+  <h1>{{ titulo }}</h1>
+  {% if guardado %}
+  <p class="mensaje-exito" role="status">La donación se ha guardado correctamente.</p>
+  {% endif %}
+  {# Certificados anuales que deben reemitirse (Req. 6.5); partial con role="status" #}
+  {% include "partials/aviso_anual_obsoleto.html" %}
+  <p>
+    <a class="boton" href="{{ url_for('donaciones.nueva') }}">Nueva donación</a>
+    {% if nombre_donante %}<a href="{{ url_for('donaciones.listado') }}">Ver todas las donaciones</a>
+    <a href="{{ url_for('historico.ver', id_donante=id_donante) }}">Totales por ejercicio y donaciones periódicas</a>{% endif %}
+  </p>
+  {% if donaciones %}
+  <table class="tabla">
+    <caption>{{ descripcion_tabla }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Fecha</th>
+        <th scope="col">Donante</th>
+        <th scope="col">NIF (parcial)</th>
+        <th scope="col">Importe</th>
+        <th scope="col">Forma de pago</th>
+        <th scope="col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for donacion in donaciones %}
+      <tr>
+        <td data-label="Fecha">{{ donacion.fecha }}</td>
+        <td data-label="Donante">{{ donacion.nombre_donante }}</td>
+        <td data-label="NIF (parcial)">{{ donacion.nif_enmascarado }}</td>
+        <td data-label="Importe">{{ donacion.importe }}</td>
+        <td data-label="Forma de pago">{{ donacion.forma_pago }}</td>
+        <td data-label="Acciones">
+          <a href="{{ url_for('donaciones.editar_formulario', id_donacion=donacion.id) }}"
+             aria-label="{{ donacion.etiqueta_editar }}">Editar</a>
+          {# Certificado (RF-04): enlace si ya existe, formulario POST si no. El nombre
+             accesible es único por fila e incluye el texto visible. #}
+          {% if donacion.numero_certificado %}
+          <a href="{{ url_for('certificados.ver', numero=donacion.numero_certificado) }}"
+             aria-label="{{ donacion.etiqueta_certificado }}">Ver certificado {{ donacion.numero_certificado }}</a>
+          {% else %}
+          <form class="formulario-en-linea" method="post"
+                action="{{ url_for('certificados.emitir', id_donacion=donacion.id) }}">
+            <button type="submit" class="boton"
+                    aria-label="{{ donacion.etiqueta_certificado }}">Emitir certificado</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Todavía no hay donaciones registradas.</p>
+  {% endif %}
+  {# Certificado anual (RF-06): solo en el histórico de un donante #}
+  {% if nombre_donante %}
+  {% include "partials/certificado_anual_panel.html" %}
+  {% endif %}
+{% endblock %}

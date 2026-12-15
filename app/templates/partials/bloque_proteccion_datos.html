@@ -1,0 +1,18 @@
+{# Información básica de protección de datos (Req. 13.3, steering legal-rgpd.md).
+   Se incluye en todo formulario de datos personales, dentro de una sección
+   (encabezado h2: el h1 de la página va justo antes, sin saltos de nivel).
+   Variable opcional: finalidad_tratamiento (texto que sustituye a la finalidad por defecto).
+   Todos los datos del responsable son ficticios. #}
+<section class="bloque-datos" aria-labelledby="titulo-proteccion-datos">
+  <h2 id="titulo-proteccion-datos">Información básica sobre protección de datos</h2>
+  <dl>
+    <dt>Responsable</dt>
+    <dd>Fundación Ejemplo para la Infancia (caso ficticio inspirado en Unicef, NO oficial).</dd>
+    <dt>Finalidad</dt>
+    <dd>{{ finalidad_tratamiento|default("Gestionar el registro de donantes y donaciones y emitir los certificados fiscales.", true) }}</dd>
+    <dt>Base jurídica</dt>
+    <dd>Tu consentimiento (art. 6.1.a RGPD) y el cumplimiento de obligaciones fiscales (art. 6.1.c).</dd>
+    <dt>Derechos</dt>
+    <dd>Acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo al contacto de la <a href="{{ url_for('legal.privacidad') }}">política de privacidad</a>.</dd>
+  </dl>
+</section>

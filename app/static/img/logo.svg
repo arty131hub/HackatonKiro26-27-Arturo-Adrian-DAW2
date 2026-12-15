@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" focusable="false">
+  <!-- Logotipo FICTICIO y genérico de demostración: una mano abierta (palma
+       en forma de copa) que sostiene un corazón. NO es el logotipo oficial
+       de Unicef ni se parece a él. El texto alternativo lo define quien lo
+       muestra con <img alt="...">. -->
+  <circle cx="32" cy="32" r="30" fill="#ffffff"/>
+  <circle cx="32" cy="32" r="25" fill="#005a8c"/>
+  <!-- Corazón -->
+  <path d="M32 40 C21 33 19 24 25 22 C29 20.8 32 23.5 32 26 C32 23.5 35 20.8 39 22 C45 24 43 33 32 40 Z" fill="#ffffff"/>
+  <!-- Mano abierta: palma en copa y pulgar -->
+  <path d="M13 43 C14 51 21 56 32 56 C43 56 50 51 51 43 C47 47 41 49 32 49 C23 49 17 47 13 43 Z" fill="#ffffff"/>
+  <path d="M45 41 C47 37 51 38 51 41 C51 43 49 44 47 44 Z" fill="#ffffff"/>
+</svg>

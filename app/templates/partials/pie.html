@@ -1,0 +1,10 @@
+{# Pie común: enlaces a los textos legales en TODAS las páginas (Req. 13.1). #}
+<footer class="pie">
+  <div class="pie__interior">
+    <ul class="pie__enlaces">
+      <li><a href="{{ url_for('legal.aviso_legal') }}">Aviso legal</a></li>
+      <li><a href="{{ url_for('legal.privacidad') }}">Política de privacidad</a></li>
+    </ul>
+    <p class="pie__nota">Proyecto de demostración. Unicef es un caso ficticio y no oficial; todos los datos son sintéticos.</p>
+  </div>
+</footer>

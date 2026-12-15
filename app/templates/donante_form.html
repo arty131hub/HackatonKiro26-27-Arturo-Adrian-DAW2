@@ -1,0 +1,28 @@
+{# Formulario de alta y edición de donantes (RF-02).
+   Variables: titulo, accion, texto_boton, valores, errores, version_politica,
+   longitud_maxima. Solo presentación. #}
+{% extends "base.html" %}
+{% from "partials/campo_formulario.html" import campo_texto %}
+{% from "partials/campo_consentimiento.html" import campo_consentimiento %}
+
+{% block titulo %}{{ titulo }} · Donaciones Unicef (caso ficticio){% endblock %}
+
+{% block contenido %}
+  <h1>{{ titulo }}</h1>
+
+  {% include "partials/resumen_errores.html" %}
+
+  <form method="post" action="{{ accion }}" novalidate>
+    {# TODO (tarea 1.3): añadir aquí el campo oculto con el token CSRF. #}
+    {{ campo_texto("nombre_razon_social", "Nombre y apellidos o razón social", valores.nombre_razon_social, errores.get("nombre_razon_social"), maxlength=longitud_maxima, autocomplete="name") }}
+    {{ campo_texto("nif", "NIF, NIE o CIF", valores.nif, errores.get("nif"), ayuda="Ejemplo ficticio: 00000001R", maxlength=longitud_maxima) }}
+    {{ campo_texto("domicilio_fiscal", "Domicilio fiscal", valores.domicilio_fiscal, errores.get("domicilio_fiscal"), maxlength=longitud_maxima, autocomplete="street-address") }}
+
+    {% set finalidad_tratamiento = "Registrar al donante, asociarle sus donaciones y emitir sus certificados fiscales." %}
+    {% include "partials/bloque_proteccion_datos.html" %}
+    {{ campo_consentimiento(version_politica, errores.get("consentimiento")) }}
+
+    <button type="submit" class="boton">{{ texto_boton }}</button>
+    <a href="{{ url_for('donantes.listado') }}">Volver al listado</a>
+  </form>
+{% endblock %}

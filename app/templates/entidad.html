@@ -1,0 +1,62 @@
+{# Ficha de la entidad (RF-01): vista de solo lectura y formulario de edición.
+   Variables: entidad, valores, errores, version_politica, guardado, longitud_maxima,
+   longitud_maxima_mision, longitud_maxima_contacto. Solo presentación. #}
+{% extends "base.html" %}
+{% from "partials/campo_formulario.html" import campo_texto, campo_area, casilla %}
+{% from "partials/campo_consentimiento.html" import campo_consentimiento %}
+
+{% block titulo %}Ficha de la entidad · Donaciones Unicef (caso ficticio){% endblock %}
+
+{% block contenido %}
+  <h1>Ficha de la entidad</h1>
+
+  {% if guardado %}
+  <p class="mensaje-exito" role="status">La ficha de la entidad se ha guardado correctamente.</p>
+  {% endif %}
+
+  {% include "partials/resumen_errores.html" %}
+
+  <section aria-labelledby="titulo-datos-actuales">
+    <h2 id="titulo-datos-actuales">Datos actuales</h2>
+    {% if entidad %}
+    <dl class="ficha">
+      <dt>Denominación</dt>
+      <dd>{{ entidad.denominacion }}</dd>
+      <dt>NIF</dt>
+      <dd>{{ entidad.nif }}</dd>
+      <dt>Domicilio</dt>
+      <dd>{{ entidad.domicilio }}</dd>
+      <dt>Acogida a la Ley 49/2002</dt>
+      <dd>{{ "Sí" if entidad.acogida_ley_49_2002 else "No" }}</dd>
+      <dt>Misión (portada pública)</dt>
+      <dd>{{ entidad.mision or "Sin indicar: la portada usa un texto ficticio por defecto" }}</dd>
+      <dt>Correo de contacto</dt>
+      <dd>{{ entidad.contacto_email or "Sin indicar" }}</dd>
+      <dt>Teléfono de contacto</dt>
+      <dd>{{ entidad.contacto_telefono or "Sin indicar" }}</dd>
+    </dl>
+    {% else %}
+    <p>Todavía no hay ficha de la entidad. Rellena el formulario para crearla.</p>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="titulo-editar">
+    <h2 id="titulo-editar">{{ "Editar la ficha" if entidad else "Crear la ficha" }}</h2>
+    <form method="post" action="{{ url_for('entidad.guardar') }}" novalidate>
+      {# TODO (tarea 1.3): añadir aquí el campo oculto con el token CSRF. #}
+      {{ campo_texto("denominacion", "Denominación", valores.denominacion, errores.get("denominacion"), maxlength=longitud_maxima) }}
+      {{ campo_texto("nif", "NIF de la entidad", valores.nif, errores.get("nif"), ayuda="Ejemplo ficticio: P0000000J", maxlength=longitud_maxima) }}
+      {{ campo_texto("domicilio", "Domicilio", valores.domicilio, errores.get("domicilio"), maxlength=longitud_maxima, autocomplete="street-address") }}
+      {{ casilla("acogida_ley_49_2002", "La entidad está acogida al régimen fiscal de la Ley 49/2002", valores.acogida_ley_49_2002, ayuda="Sin esta marca no se pueden emitir certificados.") }}
+
+      {{ campo_area("mision", "Misión de la entidad", valores.mision, errores.get("mision"), ayuda="Opcional. Se muestra en la portada pública.", maxlength=longitud_maxima_mision, requerido=false) }}
+      {{ campo_texto("contacto_email", "Correo de contacto", valores.contacto_email, errores.get("contacto_email"), ayuda="Opcional. Se muestra en la portada pública.", maxlength=longitud_maxima_contacto, requerido=false, tipo="email", autocomplete="email") }}
+      {{ campo_texto("contacto_telefono", "Teléfono de contacto", valores.contacto_telefono, errores.get("contacto_telefono"), ayuda="Opcional. Se muestra en la portada pública.", maxlength=longitud_maxima_contacto, requerido=false, inputmode="tel", autocomplete="tel") }}
+      {% set finalidad_tratamiento = "Mantener la ficha fiscal de la entidad que figura en los certificados." %}
+      {% include "partials/bloque_proteccion_datos.html" %}
+      {{ campo_consentimiento(version_politica, errores.get("consentimiento")) }}
+
+      <button type="submit" class="boton">Guardar la ficha</button>
+    </form>
+  </section>
+{% endblock %}

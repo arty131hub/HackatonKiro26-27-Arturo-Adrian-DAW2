@@ -1,0 +1,6 @@
+# Dependencia OPCIONAL: PDF generado en el servidor (RF-07).
+# Sin ella la aplicación funciona igual: se usa "Guardar como PDF" del navegador.
+# En Windows requiere las librerías GTK/Pango:
+# https://doc.courtbouillon.org/weasyprint/stable/first_steps.html
+# Después, definir PDF_SERVIDOR_ACTIVO=1 en el entorno.
+weasyprint>=62

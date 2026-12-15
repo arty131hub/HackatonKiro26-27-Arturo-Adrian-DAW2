@@ -1,0 +1,36 @@
+{# Tabla de donaciones del certificado anual (RF-06, Req. 6.1 y 6.2).
+   Variable: certificado (VistaCertificado con lineas ya formateadas y el total en
+   certificado.importe). Solo presentación.
+   Accesibilidad: caption, th scope en cabecera y en cada fila, y data-label para que en
+   móvil (< 768 px) la tabla se apile en tarjetas con la etiqueta de cada dato (main.css,
+   sección 16). Cada elemento indica el apartado del art. 24.3 Ley 49/2002 que cumple. #}
+<table class="tabla tabla--lineas">
+  {# Art. 24.3.c): el certificado debe recoger fecha e importe de los donativos dinerarios #}
+  <caption>Donaciones de {{ certificado.donante_nombre }} a {{ certificado.entidad_denominacion }} en el ejercicio {{ certificado.ejercicio }}</caption>
+  <thead>
+    <tr>
+      {# Art. 24.3.c): fecha del donativo #}
+      <th scope="col">Fecha</th>
+      {# Art. 24.3.c): importe del donativo dinerario #}
+      <th scope="col">Importe</th>
+      {# Forma de pago: apoya la acreditación del donativo en dinero #}
+      <th scope="col">Forma de pago</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for linea in certificado.lineas %}
+    <tr>
+      <th scope="row" data-label="Fecha">{{ linea.fecha }}</th>
+      <td data-label="Importe">{{ linea.importe }}</td>
+      <td data-label="Forma de pago">{{ linea.forma_pago }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  {# Art. 24.3.c): importe total donado en el ejercicio (suma exacta de las filas) #}
+  <tfoot>
+    <tr>
+      <th scope="row">Total del ejercicio {{ certificado.ejercicio }}</th>
+      <td colspan="2" data-label="Importe total">{{ certificado.importe }}</td>
+    </tr>
+  </tfoot>
+</table>

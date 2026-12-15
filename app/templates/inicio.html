@@ -1,0 +1,33 @@
+{# Portada pública (RF-05, Req. 5.1, 5.5, 14.3, 11.8).
+   Variables: portada (DatosPortada), alt_logo, cuadro (VistaCuadroMando).
+   Solo presentación: los textos de la entidad se escapan siempre (autoescape). #}
+{% extends "base.html" %}
+{% block titulo %}Inicio · Donaciones Unicef (caso ficticio){% endblock %}
+{% block contenido %}
+  <div class="portada__cabecera">
+    {# Logo con texto alternativo descriptivo (Req. 11.8): aquí es el contenido principal,
+       no un adorno junto a un texto, como ocurre en la cabecera. #}
+    <img class="portada__logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="{{ alt_logo }}" width="96" height="96">
+    <h1>Donaciones {{ portada.denominacion }}</h1>
+  </div>
+  {% include "partials/aviso_ficticio.html" %}
+  <p class="portada__donar">
+    <a class="boton boton--grande" href="{{ url_for('publico.dona') }}">Quiero donar</a>
+  </p>
+  <section aria-labelledby="titulo-mision">
+    <h2 id="titulo-mision">Nuestra misión</h2>
+    <p class="portada__mision">{{ portada.mision }}</p>
+  </section>
+  <section aria-labelledby="titulo-contacto">
+    <h2 id="titulo-contacto">Contacto</h2>
+    <dl class="portada__contacto">
+      <dt>Correo electrónico</dt>
+      <dd><a href="mailto:{{ portada.contacto_email }}">{{ portada.contacto_email }}</a></dd>
+      <dt>Teléfono</dt>
+      <dd>{% if portada.telefono_enlace %}<a href="tel:{{ portada.telefono_enlace }}">{{ portada.contacto_telefono }}</a>{% else %}{{ portada.contacto_telefono }}{% endif %}</dd>
+    </dl>
+  </section>
+  {# Cuadro de mando de impacto: mismas cifras que /impacto, sin datos personales (Req. 5.5, 5.8) #}
+  {% include "partials/cuadro_mando.html" %}
+  <p><a href="{{ url_for('impacto.cuadro_mando') }}">Ver la página de impacto completa</a></p>
+{% endblock %}

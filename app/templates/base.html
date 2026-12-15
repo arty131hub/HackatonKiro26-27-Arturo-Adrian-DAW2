@@ -1,0 +1,27 @@
+{# Plantilla base: layout accesible común a todas las páginas (Req. 11.1-11.3, 13.1).
+   Las plantillas hijas definen el único <h1> dentro del bloque "contenido". #}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  {# Sin user-scalable=no ni maximum-scale: se permite zoom al 200% (Req. 11.12) #}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Donaciones Unicef (caso ficticio){% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <script src="{{ url_for('static', filename='js/menu.js') }}" defer></script>
+  {# Scripts propios de cada página (p. ej. imprimir.js en el certificado) #}
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  {# Primer elemento enfocable de la página #}
+  <a class="enlace-salto" href="#contenido-principal">Saltar al contenido</a>
+
+  {% include "partials/cabecera.html" %}
+
+  <main id="contenido-principal" tabindex="-1">
+    {% block contenido %}{% endblock %}
+  </main>
+
+  {% include "partials/pie.html" %}
+</body>
+</html>

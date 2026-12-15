@@ -1,0 +1,52 @@
+{# Política de privacidad orientativa (RGPD y LOPDGDD). Datos ficticios. #}
+{% extends "base.html" %}
+
+{% block titulo %}Política de privacidad · Donaciones Unicef (caso ficticio){% endblock %}
+
+{% block contenido %}
+  <h1>Política de privacidad</h1>
+  {% include "partials/aviso_borrador.html" %}
+
+  <p>Versión de la política: <strong>{{ version_politica }}</strong>.</p>
+
+  <h2>Responsable del tratamiento</h2>
+  <p>
+    Fundación Ejemplo para la Infancia (caso ficticio inspirado en Unicef, NO
+    oficial), NIF G00000000 (ficticio), Calle Ficticia 1, 28000 Madrid.
+    Contacto: privacidad@ejemplo.invalid (ficticio).
+  </p>
+
+  <h2>Finalidad</h2>
+  <p>
+    Registrar donantes y donaciones y emitir los certificados fiscales
+    correspondientes.
+  </p>
+
+  <h2>Base jurídica</h2>
+  <p>
+    Consentimiento de la persona interesada (artículo 6.1.a del Reglamento (UE)
+    2016/679, RGPD) y cumplimiento de obligaciones legales de carácter fiscal
+    (artículo 6.1.c).
+  </p>
+
+  <h2>Datos tratados y minimización</h2>
+  <p>
+    Solo se recogen los datos estrictamente necesarios: nombre o razón social,
+    identificador fiscal, domicilio fiscal y datos de la donación. Los
+    identificadores fiscales se muestran enmascarados en los listados.
+  </p>
+
+  <h2>Conservación y destinatarios</h2>
+  <p>
+    Los datos se conservan mientras sean necesarios para la finalidad y las
+    obligaciones fiscales. No se ceden a terceros salvo obligación legal.
+  </p>
+
+  <h2>Derechos</h2>
+  <p>
+    Puede ejercer los derechos de acceso, rectificación, supresión, oposición,
+    limitación y portabilidad escribiendo al contacto indicado. Si considera que
+    el tratamiento no es correcto, puede reclamar ante la Agencia Española de
+    Protección de Datos. Se aplica además la Ley Orgánica 3/2018 (LOPDGDD).
+  </p>
+{% endblock %}

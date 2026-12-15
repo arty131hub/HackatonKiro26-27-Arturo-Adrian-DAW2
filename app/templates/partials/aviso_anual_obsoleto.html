@@ -1,0 +1,23 @@
+{# Aviso de certificados anuales que deben reemitirse (RF-06, Req. 6.5).
+   Variable opcional: avisos (lista de ResumenAnual obsoletos; vacía o ausente = no se pinta).
+   role="status": se anuncia a lectores de pantalla sin interrumpir. El texto no depende del
+   color. Cada aviso trae su botón de reemisión (POST, sin lógica en la plantilla). #}
+{% if avisos %}
+<div class="aviso" role="status">
+  <strong>Certificados anuales que deben reemitirse</strong>
+  <ul>
+    {% for aviso in avisos %}
+    <li>
+      <p>El certificado anual {{ aviso.numero }} del ejercicio {{ aviso.ejercicio }} de {{ aviso.nombre_donante }} está desactualizado: se han registrado o modificado donaciones de ese ejercicio después de emitirlo.</p>
+      <form class="formulario-en-linea" method="post"
+            action="{{ url_for('certificados.emitir_anual', id_donante=aviso.id_donante) }}">
+        {# TODO (tarea 1.3): campo oculto con el token CSRF. #}
+        <input type="hidden" name="ejercicio" value="{{ aviso.ejercicio }}">
+        <button type="submit" class="boton"
+                aria-label="Reemitir certificado anual {{ aviso.ejercicio }} {{ aviso.numero }} de {{ aviso.nombre_donante }}">Reemitir certificado anual {{ aviso.ejercicio }}</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}

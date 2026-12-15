@@ -1,0 +1,56 @@
+{# Cuadro de mando reutilizable (portada y /impacto). Variable: cuadro
+   (VistaCuadroMando, ver services/dashboard_service.py). Solo presentación:
+   formato, geometría y descripción vienen calculados. Sin datos personales.
+   Los encabezados son h2, así que la página que lo incluya aporta el h1. #}
+<section aria-labelledby="cifras-titulo">
+  <h2 id="cifras-titulo">Cifras clave</h2>
+  <ul class="cifras">
+    {% for tarjeta in cuadro.tarjetas %}
+    <li class="cifra">
+      <span class="cifra__etiqueta">{{ tarjeta.etiqueta }}</span>
+      <span class="cifra__valor">{{ tarjeta.valor }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section aria-labelledby="evolucion-titulo">
+  <h2 id="evolucion-titulo">Evolución mensual</h2>
+  {# Sin width/height fijos: el viewBox y el CSS (width: 100%) lo escalan. #}
+  <figure class="grafico">
+    <svg class="grafico__svg" viewBox="0 0 {{ cuadro.ancho_vista }} {{ cuadro.alto_vista }}"
+         role="img" aria-labelledby="grafico-titulo" aria-describedby="grafico-desc"
+         preserveAspectRatio="xMidYMid meet" focusable="false">
+      <title id="grafico-titulo">{{ cuadro.titulo_grafico }}</title>
+      <desc id="grafico-desc">{{ cuadro.descripcion_grafico }}</desc>
+      <line class="grafico__eje" x1="{{ cuadro.x_eje_izq }}" y1="{{ cuadro.y_eje_tope }}" x2="{{ cuadro.x_eje_izq }}" y2="{{ cuadro.y_eje_base }}"/>
+      <line class="grafico__eje" x1="{{ cuadro.x_eje_izq }}" y1="{{ cuadro.y_eje_base }}" x2="{{ cuadro.x_eje_der }}" y2="{{ cuadro.y_eje_base }}"/>
+      <text class="grafico__texto" x="{{ cuadro.x_eje_izq - 6 }}" y="{{ cuadro.y_eje_tope + 4 }}" text-anchor="end">{{ cuadro.etiqueta_maximo }}</text>
+      <text class="grafico__texto" x="{{ cuadro.x_eje_izq - 6 }}" y="{{ cuadro.y_eje_base }}" text-anchor="end">{{ cuadro.etiqueta_cero }}</text>
+      {% for barra in cuadro.barras %}
+      <rect class="grafico__barra" x="{{ barra.x }}" y="{{ barra.y }}" width="{{ barra.ancho }}" height="{{ barra.alto }}"><title>{{ barra.titulo }}</title></rect>
+      <text class="grafico__texto" x="{{ barra.x_etiqueta }}" y="{{ barra.y_etiqueta }}" text-anchor="end" transform="{{ barra.giro_etiqueta }}">{{ barra.texto_etiqueta }}</text>
+      {% endfor %}
+    </svg>
+    <figcaption class="texto-suave">{{ cuadro.descripcion_grafico }} Los valores exactos están en la tabla.</figcaption>
+  </figure>
+
+  <table class="tabla tabla--evolucion">
+    <caption>{{ cuadro.caption_tabla }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Mes</th>
+        <th scope="col">Total recaudado</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for fila in cuadro.filas %}
+      <tr>
+        <th scope="row" data-label="Mes">{{ fila.mes }}</th>
+        <td data-label="Total recaudado">{{ fila.total }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="texto-suave">{{ cuadro.nota_ventana }}</p>
+</section>

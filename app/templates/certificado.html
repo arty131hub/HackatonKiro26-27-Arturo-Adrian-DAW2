@@ -1,0 +1,135 @@
+{# Vista imprimible del certificado de donación (RF-04, Req. 4.1-4.9, 11.1, 11.2).
+   Variable: certificado (VistaCertificado con textos ya formateados).
+   Solo presentación: fechas, euros y forma de pago se preparan en la ruta.
+   Cada bloque indica el apartado del art. 24.3 de la Ley 49/2002 que cumple.
+   Al imprimir, main.css oculta cabecera, menú, enlace de salto, pie y acciones. #}
+{% extends "base.html" %}
+{% block titulo %}Certificado {{ certificado.numero }} · Donaciones Unicef (caso ficticio){% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/imprimir.js') }}" defer></script>{% endblock %}
+{% block contenido %}
+{# Aviso (role="status", oculto al imprimir) si es un anual obsoleto: Req. 6.5. Variable opcional: avisos. #}
+{% include "partials/aviso_anual_obsoleto.html" %}
+<article class="certificado">
+  {# 1. Título, número y fecha de emisión (identifica el documento; Req. 4.1 y 4.6).
+     En el anual (Req. 6.1) se indica además el ejercicio que se certifica. #}
+  <header class="certificado__cabecera">
+    <h1>{{ certificado.titulo }}</h1>
+    <dl class="certificado__datos">
+      <div><dt>Número de certificado</dt><dd>{{ certificado.numero }}</dd></div>
+      {% if certificado.es_anual %}
+      <div><dt>Ejercicio</dt><dd>{{ certificado.ejercicio }}</dd></div>
+      {% endif %}
+      <div><dt>Fecha de emisión</dt><dd>{{ certificado.fecha_emision }}</dd></div>
+    </dl>
+  </header>
+
+  {# 2. Datos de la entidad donataria: art. 24.3.a) Ley 49/2002 (NIF y datos identificativos) #}
+  <section class="certificado__bloque" aria-labelledby="cert-entidad">
+    <h2 id="cert-entidad">Entidad donataria</h2>
+    <dl class="certificado__datos">
+      <div><dt>Denominación</dt><dd>{{ certificado.entidad_denominacion }}</dd></div>
+      <div><dt>NIF</dt><dd>{{ certificado.entidad_nif }}</dd></div>
+      <div><dt>Domicilio</dt><dd>{{ certificado.entidad_domicilio }}</dd></div>
+    </dl>
+  </section>
+
+  {# 3. Datos del donante: art. 24.3.a) Ley 49/2002. El NIF va COMPLETO porque
+     es imprescindible para la deducción (excepción al enmascarado de listados). #}
+  <section class="certificado__bloque" aria-labelledby="cert-donante">
+    <h2 id="cert-donante">Persona donante</h2>
+    <dl class="certificado__datos">
+      <div><dt>Nombre o razón social</dt><dd>{{ certificado.donante_nombre }}</dd></div>
+      <div><dt>NIF</dt><dd>{{ certificado.donante_nif }}</dd></div>
+      <div><dt>Domicilio fiscal</dt><dd>{{ certificado.donante_domicilio }}</dd></div>
+    </dl>
+  </section>
+
+  {# 4. Mención de entidad beneficiaria del mecenazgo (Título III): art. 24.3.b) Ley 49/2002 #}
+  <section class="certificado__bloque" aria-labelledby="cert-mecenazgo">
+    <h2 id="cert-mecenazgo">Régimen fiscal</h2>
+    <p>{{ certificado.mencion_mecenazgo }}</p>
+  </section>
+
+  {# 5. Donación: fecha e importe (art. 24.3.c) y destino (art. 24.3.e); la forma de pago
+     completa la identificación del donativo dinerario. En el anual (Req. 6.1 y 6.2) la
+     tabla de líneas sustituye a la fecha, importe y forma de pago únicos. #}
+  {% if certificado.es_anual %}
+  <section class="certificado__bloque" aria-labelledby="cert-donacion">
+    <h2 id="cert-donacion">Donaciones del ejercicio {{ certificado.ejercicio }}</h2>
+    {% include "partials/certificado_lineas.html" %}
+    {# Art. 24.3.e): destino que la entidad dará a lo donado, si lo ha informado #}
+    {% if certificado.destino %}
+    <dl class="certificado__datos">
+      <div><dt>Destino de las donaciones</dt><dd>{{ certificado.destino }}</dd></div>
+    </dl>
+    {% endif %}
+  </section>
+  {% else %}
+  <section class="certificado__bloque" aria-labelledby="cert-donacion">
+    <h2 id="cert-donacion">Donación</h2>
+    <dl class="certificado__datos">
+      {# Art. 24.3.c): fecha del donativo #}
+      <div><dt>Fecha de la donación</dt><dd>{{ certificado.fecha_donacion }}</dd></div>
+      {# Art. 24.3.c): importe del donativo dinerario #}
+      <div><dt>Importe</dt><dd>{{ certificado.importe }}</dd></div>
+      {# Forma de pago empleada (apoya la acreditación del donativo en dinero) #}
+      <div><dt>Forma de pago</dt><dd>{{ certificado.forma_pago }}</dd></div>
+      {# Art. 24.3.e): destino que la entidad dará a lo donado, si lo ha informado #}
+      {% if certificado.destino %}
+      <div><dt>Destino de la donación</dt><dd>{{ certificado.destino }}</dd></div>
+      {% endif %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {# 6. Carácter irrevocable de la donación: art. 24.3.f) Ley 49/2002 #}
+  <section class="certificado__bloque" aria-labelledby="cert-irrevocable">
+    <h2 id="cert-irrevocable">Carácter de la donación</h2>
+    <p>{{ certificado.declaracion_irrevocable }}</p>
+  </section>
+
+  {# 7. Lugar, fecha y firma o sello del representante de la entidad (autenticidad del documento).
+     El bloque no se parte entre páginas al imprimir. #}
+  <section class="certificado__firma" aria-labelledby="cert-firma">
+    <h2 id="cert-firma">Firma de la entidad</h2>
+    <p>En {{ certificado.lugar_emision }}, a {{ certificado.fecha_emision }}.</p>
+    <p class="certificado__espacio-firma">Firma y sello del representante de {{ certificado.entidad_denominacion }}:</p>
+  </section>
+
+  {# Nota de caso ficticio: visible también al imprimir, de forma discreta (Req. 14.3) #}
+  <p class="certificado__nota">Unicef es un caso ficticio y no oficial. Documento de demostración con datos sintéticos, sin validez fiscal real.</p>
+
+  {# Acciones de pantalla: ocultas al imprimir. El botón nace oculto y imprimir.js lo muestra,
+     así sin JavaScript no queda un botón que no hace nada y la página sigue legible. #}
+  {# Instrucciones de exportación a PDF (RF-07, Req. 7.1). Visibles siempre (no solo tooltip) y
+     asociadas a los botones con aria-describedby. Oculto al imprimir. Los botones nacen ocultos
+     y imprimir.js los muestra; sin JavaScript queda el atajo de teclado indicado en el texto.
+     Variables opcionales: pdf_url (enlace de descarga de servidor, solo si está disponible) y
+     aviso_pdf (mensaje cuando la descarga de servidor no ha podido ofrecerse, Req. 7.3). #}
+  {% if aviso_pdf %}
+  <div class="aviso certificado__aviso-pdf" role="status"><p>{{ aviso_pdf }}</p></div>
+  {% endif %}
+  <section class="certificado__exportar" aria-labelledby="exportar-titulo">
+    <h2 id="exportar-titulo">Guardar el certificado en PDF</h2>
+    <div id="ayuda-pdf">
+      <p>Se abrirá el diálogo de impresión del navegador. Para obtener el PDF:</p>
+      <ol>
+        <li>Pulse «Guardar como PDF» (o use Ctrl+P, en Mac Cmd+P).</li>
+        <li>En «Destino» elija «Guardar como PDF» (o «Microsoft Print to PDF»).</li>
+        <li>Pulse «Guardar» y elija dónde guardar el fichero.</li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="certificado__acciones">
+    <button type="button" class="boton" id="boton-guardar-pdf" data-accion-imprimir
+            aria-describedby="ayuda-pdf" hidden>Guardar como PDF</button>
+    <button type="button" class="boton" id="boton-imprimir" data-accion-imprimir hidden>Imprimir</button>
+    {% if pdf_url %}
+    <a class="boton" href="{{ pdf_url }}">Descargar PDF</a>
+    {% endif %}
+    {# La descarga pública (por token) pasa su propio enlace de vuelta; el panel usa el listado #}
+    <a href="{{ volver_url|default(url_for('donaciones.listado')) }}">{{ volver_texto|default('Volver al listado de donaciones') }}</a>
+  </div>
+</article>
+{% endblock %}

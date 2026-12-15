@@ -1,0 +1,24 @@
+{# Cabecera con marca y navegación principal.
+   Sin JS la lista de enlaces es visible; menu.js muestra el botón y la colapsa en móvil. #}
+<header class="cabecera">
+  <div class="cabecera__interior">
+    <a class="marca" href="{{ url_for('publico.inicio') }}">
+      {# Logo decorativo: el nombre ya está en el texto contiguo, por eso alt vacío #}
+      <img class="marca__logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="40" height="40">
+      <span>Donaciones Unicef (caso ficticio)</span>
+    </a>
+
+    <button type="button" class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="navegacion-principal" hidden>Menú</button>
+
+    <nav class="navegacion" id="navegacion-principal" aria-label="Principal">
+      {# Los elementos vienen de config.ELEMENTOS_MENU (ver app/navegacion.py):
+         solo aparecen los endpoints que existen, así /donantes y /donaciones
+         se activan solos cuando se registren sus blueprints. #}
+      <ul class="menu-lista">
+        {% for endpoint, texto in elementos_menu %}
+        <li><a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ texto }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

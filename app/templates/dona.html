@@ -1,0 +1,28 @@
+{# Formulario público "Dona": alta del donante y donación en un solo paso (RF-05).
+   Variables: valores, errores, opciones_forma_pago, version_politica,
+   longitud_maxima, fecha_hoy (texto). La fecha no es editable: es la de hoy en el servidor.
+   Solo presentación. #}
+{% extends "base.html" %}
+{% from "partials/campo_formulario.html" import campo_texto, campo_select %}
+{% from "partials/campo_consentimiento.html" import campo_consentimiento %}
+{% block titulo %}Dona · Donaciones Unicef (caso ficticio){% endblock %}
+{% block contenido %}
+  <h1>Dona</h1>
+  {% include "partials/aviso_ficticio.html" %}
+  {% include "partials/resumen_errores.html" %}
+  <form method="post" action="{{ url_for('publico.dona') }}" novalidate>
+    {# TODO (tarea 1.3): añadir aquí el campo oculto con el token CSRF. #}
+    {{ campo_texto("nombre_razon_social", "Nombre y apellidos o razón social", valores.nombre_razon_social, errores.get("nombre_razon_social"), maxlength=longitud_maxima, autocomplete="name") }}
+    {{ campo_texto("nif", "NIF, NIE o CIF", valores.nif, errores.get("nif"), ayuda="Ejemplo ficticio: 00000001R", maxlength=longitud_maxima) }}
+    {{ campo_texto("domicilio_fiscal", "Domicilio fiscal", valores.domicilio_fiscal, errores.get("domicilio_fiscal"), maxlength=longitud_maxima, autocomplete="street-address") }}
+    {{ campo_texto("importe", "Importe en euros", valores.importe, errores.get("importe"), ayuda="Hasta dos decimales, por ejemplo 25,50", inputmode="decimal") }}
+    {{ campo_select("forma_pago", "Forma de pago", opciones_forma_pago, valores.forma_pago, errores.get("forma_pago")) }}
+    {{ campo_select("periodicidad", "Periodicidad", opciones_periodicidad, valores.periodicidad, errores.get("periodicidad"), ayuda="Única registra una sola donación. Mensual o anual registra hoy la primera; el personal de la entidad registrará las siguientes cada periodo.") }}
+    <p>Fecha de la donación: <strong>{{ fecha_hoy }}</strong> (hoy; no se puede cambiar).</p>
+    {% set finalidad_tratamiento = "Registrar tu donación, asociarla a tus datos de donante y emitir tu certificado fiscal." %}
+    {% include "partials/bloque_proteccion_datos.html" %}
+    {{ campo_consentimiento(version_politica, errores.get("consentimiento")) }}
+    <button type="submit" class="boton">Donar</button>
+    <a href="{{ url_for('publico.inicio') }}">Volver al inicio</a>
+  </form>
+{% endblock %}
